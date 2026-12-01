@@ -39,6 +39,7 @@ async function init() {
   try {
     const response = await fetch('/api/contests'); if(!response.ok) throw new Error();
     contests = (await response.json()).contests;
+    window.ContestTranslations?.registerCatalog(contests);
     window.ContestLibrary?.setCatalog(contests);
     render();
     renderRecommendations();

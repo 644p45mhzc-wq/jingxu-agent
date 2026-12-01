@@ -1,4 +1,5 @@
 (() => {
+ const localConfirm=text=>confirm(document.documentElement?.lang==='en'?(root.JingxuEnglishExtra?.[text]||text):text);
  const KEY='jingxu-library-v1';let catalog=[],favorites=[],participating=[],archived=[];
  const clean=items=>Array.isArray(items)?[...new Set(items.filter(x=>typeof x==='string'))]:[];
  function load(){const saved=JSON.parse(localStorage.getItem(KEY)||'{}');favorites=clean(saved.favorites);participating=clean(saved.participating);archived=clean(saved.archived).filter(id=>!participating.includes(id));}
@@ -22,7 +23,7 @@
   if(!favorite&&!join&&!archive)return;
   const oldFavorites=[...favorites],oldParticipating=[...participating],oldArchived=[...archived];
   if(favorite){const id=favorite.dataset.favorite;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];}
-  if(join){const id=join.dataset.participate;if(participating.includes(id)){if(!confirm('移出正在参加列表？已有计划、成果与成长记录会保留。'))return;participating=participating.filter(x=>x!==id);}else {participating.push(id);archived=archived.filter(x=>x!==id);}}
+  if(join){const id=join.dataset.participate;if(participating.includes(id)){if(!localConfirm('移出正在参加列表？已有计划、成果与成长记录会保留。'))return;participating=participating.filter(x=>x!==id);}else {participating.push(id);archived=archived.filter(x=>x!==id);}}
   if(archive){const id=archive.dataset.archive;participating=participating.filter(x=>x!==id);archived=[...new Set([...archived,id])];}
   if(!save()){favorites=oldFavorites;participating=oldParticipating;archived=oldArchived;return;}
   status(join||archive?'参赛列表已更新，已有训练记录保留。':'收藏已更新。');render();window.dispatchEvent(new Event('contest-library-change'));

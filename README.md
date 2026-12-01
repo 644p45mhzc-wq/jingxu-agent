@@ -206,3 +206,9 @@ GitHub Pages 仅提供静态托管，无法单独运行本项目的 Python 后�
 - `POST /api/plan/adjust` 接收 `start` 和 `end`，最多64周（含保留历史记录后训练周总数不超过64）。不足一周的容量按天数折算；不会缩减未完成任务工时或排到结束日期之外。
 - 为兼容旧客户端，未提供日期时仍支持原有系统建议/`training_weeks`；调整请求未提供 `end` 时保留旧版按剩余工时推算结束日的行为。日期与 `training_weeks` 不可同时设置。
 - 本地旧计划和历史版本无需删除；日期设置将从已保存计划恢复，新的日期设置也会进入统一备份。
+
+## English interface
+
+The language switch translates the app’s navigation, forms, growth summaries, calendars, curated competition details/resources, template plans, reviews and support dialogs. The 15 curated competition names and naming references are documented in `research/competition-english-names.md`; additional display copy lives in `frontend/english-catalog.js` and `frontend/english-extra.js`. English AI requests ask the model to respond in English, while the default request language remains Chinese for older clients.
+
+Stored user submissions, chat history, imported files and external search-result titles are shown in their original language rather than silently rewriting evidence or source attribution. Existing AI-generated Chinese plans are localized where their text matches the curated template; arbitrary historical AI prose remains original. The current language preference is saved only in this browser.

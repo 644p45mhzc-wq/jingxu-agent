@@ -197,3 +197,7 @@ main .panel :is(.resource-fold,.fold-card) > summary { font-weight: 600; }
 @media (max-width: 1150px) {
   .home-page #contest-count { display: inline; font-size: .8rem; }
 }
+
+/* Match the language of CSS-generated disclosure labels. */
+html[lang="en"] .week-fold > .week-head::after { content: "Expand"; }
+html[lang="en"] .week-fold[open] > .week-head::after { content: "Collapse"; }

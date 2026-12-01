@@ -272,6 +272,8 @@ const interfaceEnglish = {"竞序 · 发现大学生竞赛":"Jingxu · Discover 
   "按周展示训练主题与完成进度；点击日期查看该周概括。日历属于个人训练安排，未分配具体每日任务。": "Select a date to see the training theme and progress for that week. The calendar shows your personal weekly plan."
 };
 
+Object.assign(interfaceEnglish, window.JingxuEnglishExtra || {});
+
 (() => {
   const button = document.getElementById('language-switch');
   const preference = 'jingxu-interface-language';
@@ -284,6 +286,8 @@ const interfaceEnglish = {"竞序 · 发现大学生竞赛":"Jingxu · Discover 
     if (Object.hasOwn(interfaceEnglish, text)) return interfaceEnglish[text];
     const contestName = window.ContestTranslations?.translate(text);
     if (contestName) return contestName;
+    const dynamic = window.JingxuEnglishPatterns?.(text);
+    if (dynamic !== undefined) return dynamic;
     // Detail-page document titles are composed after the contest API loads.
     if (text.endsWith(' · 竞序')) {
       const name = window.ContestTranslations?.translate(text.slice(0, -5));
@@ -310,18 +314,18 @@ const interfaceEnglish = {"竞序 · 发现大学生竞赛":"Jingxu · Discover 
 
   function visit(node) {
     if (node.nodeType === 3) {
-      if (!node.parentElement?.closest('script,style,textarea,[contenteditable],#language-switch')) update(node, '');
+      if (!node.parentElement?.closest('script,style,textarea,[contenteditable],[data-no-translate],.bubble.user,.submission-original,#language-switch')) update(node, '');
     } else if (node.nodeType === 1 && node !== button && !node.matches('script,style,textarea,[contenteditable]')) {
       for (const attr of attributes) update(node, attr);
       for (const child of node.childNodes) visit(child);
-    } else if (node.matches?.('textarea')) update(node, 'placeholder');
+    } else if (node.matches?.('textarea')) { update(node, 'placeholder'); update(node, 'aria-label'); }
   }
 
   function apply() {
     document.documentElement.lang = english ? 'en' : 'zh-CN';
-    button.textContent = english ? '简体中文' : 'English';
+    button.textContent = english ? 'Chinese' : 'English';
     button.lang = english ? 'zh-CN' : 'en';
-    button.setAttribute('aria-label', english ? '切换到简体中文' : 'Switch to English');
+    button.setAttribute('aria-label', english ? 'Switch to Chinese' : 'Switch to English');
     visit(document.documentElement);
   }
 

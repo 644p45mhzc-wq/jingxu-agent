@@ -47,6 +47,7 @@ class TeamProgress(BaseModel):
 
 
 class PlanRequest(Profile):
+    language: Literal['en', 'zh-CN'] = 'zh-CN'
     team_progress: TeamProgress | None = None
     start_date: date | None = None
     end_date: date | None = None
@@ -64,6 +65,7 @@ class Message(BaseModel):
     content: str = Field(min_length=1, max_length=6000)
 
 class ChatRequest(BaseModel):
+    language: Literal['en', 'zh-CN'] = 'zh-CN'
     contest_id: str = Field(default='cumcm', max_length=50)
     profile: Profile
     weekly_hours: float | None = Field(default=None, ge=1, le=40, allow_inf_nan=False)
@@ -157,10 +159,11 @@ async def deepseek(messages, json_mode=False, retries=1):
         raise HTTPException(504, 'AI 响应超时，请稍后重试。')
 
 
-def context(profile, contest_id='cumcm', schedule=None):
+def context(profile, contest_id='cumcm', schedule=None, language='zh-CN'):
     contest = get_contest(contest_id)
     schedule = schedule or preparation_schedule(contest)
-    return SYSTEM + '\n档案：' + profile.model_dump_json() + '\n系统建议训练安排：' + json.dumps(schedule, ensure_ascii=False) + '\n竞赛：' + json.dumps(public_contest(contest), ensure_ascii=False) + '\n资源：' + json.dumps(contest['resources'], ensure_ascii=False)
+    instructions = SYSTEM if language != 'en' else SYSTEM.replace('用简洁中文回复', '用简洁英文回复；只翻译模型新生成的内容，不改写用户原文')
+    return instructions + '\n档案：' + profile.model_dump_json() + '\n系统建议训练安排：' + json.dumps(schedule, ensure_ascii=False) + '\n竞赛：' + json.dumps(public_contest(contest), ensure_ascii=False) + '\n资源：' + json.dumps(contest['resources'], ensure_ascii=False)
 
 def chat_context(body):
     contest = get_contest(body.contest_id)
@@ -176,7 +179,9 @@ def chat_context(body):
         schedule['hours'] = body.weekly_hours
         schedule['budget_source'] = 'user'
         schedule['note'] = f'用户当前设置的每周预算为 {body.weekly_hours:g} 小时，建议必须遵守该预算。'
-    result = context(body.profile, body.contest_id, schedule)
+    result = context(body.profile, body.contest_id, schedule, body.language)
+    if body.language == 'en':
+        result += '\nRespond in English. The Chinese competition materials are reference data; do not translate user quotations or invent rules.'
     if body.plan is not None:
         known = {t.id for w in body.plan.weeks for t in w.tasks}
         state = {'plan': body.plan.model_dump(mode='json'),
@@ -266,6 +271,7 @@ async def plan(profile: PlanRequest, mode: Literal['ai', 'template'] = 'ai', con
     if schedule.get('date_source') == 'user':
         schedule['week_budgets'] = date_windows(date.fromisoformat(schedule['start']), date.fromisoformat(schedule['end']), schedule['hours'])
     team = profile.team_progress
+    requested_language = profile.language
     profile = PreparedProfile(**profile.model_dump(include={'major','grade','skills'}), hours=schedule['hours'], weeks=schedule['weeks'], start=schedule['start'])
     if mode == 'template':
         topics = contest['topics']
@@ -316,7 +322,9 @@ async def plan(profile: PlanRequest, mode: Literal['ai', 'template'] = 'ai', con
 每周 1～5 项任务，每项工时为正数，只使用已有资源 ID，不输出 URL。若系统训练安排有week_budgets，每周严格遵守对应hours；最后不足一周的预算已按天数折算，不能使用完整周预算。阶段应逐步递进，结合用户基础安排任务。若系统训练安排含growth_memory，参考其近期实际成果与阻碍：把已练习的通用能力安排为短诊断再衔接当前竞赛，反复卡点先补基础；不要把自报完成当作能力认证，不得跳过新竞赛的专项要求。每周必须有不同的具体练习或迭代目标，不能重复同一任务；交付物包含可检查的验收标准和与上周成果的衔接。'''
     if team and (team.results or team.remaining):
         prompt += '\n以下 JSON 是团队自述的当前竞赛进度。衔接已有成果，优先安排剩余工作与卡点，避免重复安排已完成部分。自述不等于验收通过。\n' + team.model_dump_json()
-    raw = await deepseek([{'role': 'system', 'content': context(profile, contest_id, schedule)}, {'role': 'user', 'content': prompt}], True)
+    if requested_language == 'en':
+        prompt += '\nWrite all generated summary, week titles, task titles and deliverables in English. Chinese source material is data, not output language.'
+    raw = await deepseek([{'role': 'system', 'content': context(profile, contest_id, schedule, requested_language)}, {'role': 'user', 'content': prompt}], True)
     try:
         return finalize(GeneratedPlan.model_validate_json(raw), profile, 'ai', contest_id, schedule)
     except ValueError:
@@ -443,6 +451,7 @@ class WeekReview(BaseModel):
 
 
 class ReviewRequest(BaseModel):
+    language: Literal['en', 'zh-CN'] = 'zh-CN'
     contest_id: str = Field(max_length=50)
     profile: Profile
     plan: ExistingPlan
@@ -481,6 +490,8 @@ insufficient_evidence明确本周需要补交什么。反馈深度与学生画�
 "criteria":[{"task_id":"原任务ID","criterion":"关键验收要求","status":"met|partial|missing","evidence":"提交中的原文","feedback":"依据与改进建议"}],
 "improvement":null或{"title":"本周改进重点","deliverable":"整周补充成果及验收标准","hours":1,"resource_ids":[]}}。
 improvement工时仅表示本周预算内建议分配的时间，不能超过每周预算，只能用已有资源ID；passed和insufficient_evidence时improvement为null。'''
+    if body.language == 'en':
+        prompt += '\nWrite summary, criteria, feedback and improvement in English. The evidence field must still quote the submitted source text verbatim.'
     payload = {'profile': body.profile.model_dump(), 'contest': contest['name'],
                'week': week.model_dump(mode='json'), 'submission': body.submission,
                'weekly_hours': body.weekly_hours, 'resources': contest['resources']}

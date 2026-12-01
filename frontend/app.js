@@ -1,3 +1,4 @@
+const localConfirm=text=>confirm(document.documentElement?.lang==='en'?(window.JingxuEnglishExtra?.[text]||text):text);
 // Escape all raw HTML; only explicitly supported Markdown produces markup.
 window.ChatMarkdown = (() => {
   const escape = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -96,7 +97,7 @@ function commitState(next,history) {
 function renderVersions() {
   $('#plan-versions').hidden=!versions.length;
   $('#version-list').innerHTML=versions.length?'<label for="version-select">选择可恢复的旧版</label><select id="version-select">'+versions.slice().reverse().map(v=>`<option value="${esc(v.id)}">${esc(v.label)}</option>`).join('')+'</select><button type="button" class="secondary" id="restore-version">恢复此版本（当前版自动归档）</button> <button type="button" class="text-button" id="delete-version">删除选中旧版</button>':'';
-  if(versions.length)$('#delete-version').addEventListener('click',()=>{if(busy)return;const id=$('#version-select').value;if(!versions.some(v=>v.id===id)||!confirm('删除这个旧版本及其成果快照？请先下载完整备份；当前版本保持不变。'))return;commitState(activeState(),versions.filter(v=>v.id!==id));});
+  if(versions.length)$('#delete-version').addEventListener('click',()=>{if(busy)return;const id=$('#version-select').value;if(!versions.some(v=>v.id===id)||!localConfirm('删除这个旧版本及其成果快照？请先下载完整备份；当前版本保持不变。'))return;commitState(activeState(),versions.filter(v=>v.id!==id));});
   if(versions.length)$('#restore-version').addEventListener('click',()=>{if(busy)return;const selected=versions.find(v=>v.id===$('#version-select').value);if(!selected)return;const history=versions.filter(v=>v.id!==selected.id);if(plan)history.push(archiveCurrent());if(commitState(selected.state,history)){generatedPreview=null;$('#generation-preview').hidden=true;notify('已恢复旧版计划、成果草稿和评价，刚才的版本仍在历史中。');}});
 }
 function showGeneratedPreview(result) {
@@ -149,10 +150,10 @@ async function generate(mode) {
   generationController=new AbortController();generationCancelled=false;$('#cancel-generation').hidden=false;$('#retry-plan').hidden=true;
   busy = true; $('#generate').disabled = $('#template').disabled = true;
   const oldText = $('#generate').textContent; $('#generate').textContent = mode === 'ai' ? '正在拆解计划，请稍候…':'正在生成模板…';
-  try {const result=await api(`/api/plan?mode=${mode}&contest_id=${encodeURIComponent(contestId)}`,{...profile(),team_progress:teamProgress(),growth_logs:growthLogs,start_date:$('#plan-start').value,end_date:$('#plan-end').value,weekly_hours:Number($('#weekly-hours').value)},generationController);failedPlanMode=null;if(settings!==generationSettings()){notify('生成条件已变化，请重新生成。');return;}generatedSettings=settings;showGeneratedPreview(result);$('#generation-preview').scrollIntoView({behavior:'smooth'});notify('新计划已生成，请预览后应用；当前计划未改变。');}
+  try {const result=await api(`/api/plan?mode=${mode}&contest_id=${encodeURIComponent(contestId)}`,{...profile(),language:document.documentElement?.lang==='en'?'en':'zh-CN',team_progress:teamProgress(),growth_logs:growthLogs,start_date:$('#plan-start').value,end_date:$('#plan-end').value,weekly_hours:Number($('#weekly-hours').value)},generationController);failedPlanMode=null;if(settings!==generationSettings()){notify('生成条件已变化，请重新生成。');return;}generatedSettings=settings;showGeneratedPreview(result);$('#generation-preview').scrollIntoView({behavior:'smooth'});notify('新计划已生成，请预览后应用；当前计划未改变。');}
   catch(e) {failedPlanMode=mode;$('#retry-plan').hidden=false;notify(generationCancelled?'已停止生成，原计划保持不变。':e.message);} finally {generationController=null;$('#cancel-generation').hidden=true;busy=false;$('#generate').disabled=$('#template').disabled=false;$('#generate').textContent=oldText;}
 }
-function bubble(content, role) { const node = document.createElement('div'); node.className = `bubble ${role}`; node.textContent = content; $('#chat-log').appendChild(node); $('#chat-log').scrollTop = $('#chat-log').scrollHeight; return node; }
+function bubble(content, role) { const node = document.createElement('div'); node.className = `bubble ${role}`; if(role==='user')node.setAttribute?.('data-no-translate',''); node.textContent = content; $('#chat-log').appendChild(node); $('#chat-log').scrollTop = $('#chat-log').scrollHeight; return node; }
 
 let chatController=null, chatCancelled=false;
 function renderChatHistory() {
@@ -179,7 +180,7 @@ async function sendChat(event) {
   const timer=setTimeout(()=>chatController?.abort(),135000);
   try {
     const history=pendingMessages.slice(-18).map(m=>({...m,content:m.content.slice(0,6000)}));
-    await streamChat({contest_id:contestId,profile:profile(),weekly_hours:Number($('#weekly-hours').value),plan,completed,messages:history},delta=>{answer+=delta;pending.innerHTML=window.ChatMarkdown.render(answer);pending.classList.add('markdown-body');$('#chat-log').scrollTop=$('#chat-log').scrollHeight;},chatController.signal);
+    await streamChat({contest_id:contestId,language:document.documentElement?.lang==='en'?'en':'zh-CN',profile:profile(),weekly_hours:Number($('#weekly-hours').value),plan,completed,messages:history},delta=>{answer+=delta;pending.innerHTML=window.ChatMarkdown.render(answer);pending.classList.add('markdown-body');$('#chat-log').scrollTop=$('#chat-log').scrollHeight;},chatController.signal);
     messages=[...pendingMessages,{role:'assistant',content:answer}].slice(-100);save();
   } catch(e) {
     userBubble.remove();input.value=text;
@@ -189,14 +190,14 @@ async function sendChat(event) {
   } finally {clearTimeout(timer);chatController=null;$('#send').disabled=false;$('#clear-chat').disabled=false;$('#cancel-chat').hidden=true;$('#chat-log').scrollTop=$('#chat-log').scrollHeight;}
 }
 $('#cancel-chat').addEventListener('click',()=>{chatCancelled=true;chatController?.abort();});
-$('#clear-chat').addEventListener('click',()=>{if(chatController || !confirm('清空当前竞赛的聊天记录？备赛计划和进度会保留。'))return;messages=[];save();renderChatHistory();});
+$('#clear-chat').addEventListener('click',()=>{if(chatController || !localConfirm('清空当前竞赛的聊天记录？备赛计划和进度会保留。'))return;messages=[];save();renderChatHistory();});
 $('#cancel-generation').addEventListener('click',()=>{generationCancelled=true;generationController?.abort();});
 $('#retry-plan').addEventListener('click',()=>{if(failedPlanMode)generate(failedPlanMode);});
 $('#generate').addEventListener('click', () => generate(data?.configured === false ? 'template' : 'ai'));
 $('#template').addEventListener('click', () => generate('template'));
 $('#chat-form').addEventListener('submit', sendChat);
 $('#message').addEventListener('keydown', e => {if(e.key === 'Enter' && !e.shiftKey && !e.isComposing) {e.preventDefault(); $('#chat-form').requestSubmit();}});
-document.querySelectorAll('[data-prompt]').forEach(b => b.addEventListener('click', () => {$('#message').value = b.dataset.prompt; $('#message').focus();}));
+document.querySelectorAll('[data-prompt]').forEach(b => b.addEventListener('click', () => {$('#message').value = document.documentElement?.lang==='en' ? b.dataset.promptEn : b.dataset.prompt; $('#message').focus();}));
 $('#export').addEventListener('click', () => {
   if(!plan) return;
   let text = `# ${data.contest.name} · 个人训练计划\n\n${plan.mode === 'ai' ? 'DeepSeek 个性化计划':'通用模板（非 AI 生成）'}\n\n${plan.summary}\n\n${plan.schedule ? plan.schedule.target_label + "；" + plan.schedule.note : "旧版计划"}\n\n` + plan.weeks.map((w,i) => `## 第 ${i+1} 周：${w.title}\n${w.start} 至 ${w.end}\n\n` + w.tasks.map(t => `- [${completed[t.id] ? 'x':' '}] ${t.title}（${t.hours} 小时）\n  交付物：${t.deliverable}\n` + (t.resource_ids||[]).map(id => data.resources.find(r => r.id === id)).filter(Boolean).map(r => `  资料：${r.title} ${r.url}\n`).join('')).join('\n')).join('\n');
@@ -247,6 +248,7 @@ async function init() {
       $('#template').hidden = true;
     }
     const c = data.contest;
+    window.ContestTranslations?.registerContest(c,data.resources);
     const schedule = data.schedule;
     $('#schedule-summary').textContent = schedule ? `系统建议 ${schedule.start || ProfileStore.today()} 至 ${schedule.end || "所选结束日期"} · 每周 ${schedule.hours} 小时。可修改开始和结束日期。` : '';
     $('#weekly-hours').value = schedule.hours;
@@ -493,12 +495,12 @@ function openWeekSubmission(index) {
 function feedbackHTML(record) {
   const r=record.review;
   return `<h3>${esc(reviewTitle(record))} · ${esc(verdictLabel[r.verdict]||r.verdict)}</h3><p>${esc(r.summary)}</p><p class="quiet">${esc(record.reviewed_at)} · AI 根据提交文本给出的训练反馈，供学习参考。</p>`+
-    '<details class="resource-fold"><summary>查看逐项评价</summary>'+r.criteria.map(c=>`<article class="review-criterion"><strong>${esc(c.criterion)} · ${esc((r.verdict==='review_incomplete'?{met:'已保留证据',partial:'部分反馈',missing:'待评价'}:{met:'已有证据',partial:'部分满足',missing:'缺少证据'})[c.status]||c.status)}</strong><p>${esc(c.feedback)}</p>${c.evidence?`<blockquote>提交证据：${esc(c.evidence)}</blockquote>`:''}</article>`).join('')+'</details>';
+    '<details class="resource-fold"><summary>查看逐项评价</summary>'+r.criteria.map(c=>`<article class="review-criterion"><strong>${esc(c.criterion)} · ${esc((r.verdict==='review_incomplete'?{met:'已保留证据',partial:'部分反馈',missing:'待评价'}:{met:'已有证据',partial:'部分满足',missing:'缺少证据'})[c.status]||c.status)}</strong><p>${esc(c.feedback)}</p>${c.evidence?`<blockquote>提交证据：<span data-no-translate>${esc(c.evidence)}</span></blockquote>`:''}</article>`).join('')+'</details>';
 }
 function matchingWeek(a,b) {return a&&b&&a.start===b.start&&a.end===b.end&&JSON.stringify(a.tasks)===JSON.stringify(b.tasks);}
 function canApplySaved(record) {return !record.applied&&['passed','needs_revision'].includes(record.review.verdict)&&record.week&&plan?.weeks.some(w=>matchingWeek(w,record.week))&&reviews.slice().reverse().find(r=>matchingWeek(r.week,record.week))?.id===record.id;}
 function renderReviewHistory() {
-  $('#review-history').innerHTML=reviews.length?reviews.slice().reverse().map(r=>`<details class="resource-fold"><summary>${esc(reviewTitle(r))} · ${esc(verdictLabel[r.review.verdict]||r.review.verdict)}${r.applied?' · 已应用':''}</summary>${feedbackHTML(r)}${canApplySaved(r)?`<button type="button" class="secondary" data-apply-saved-review="${esc(r.id)}">应用这条本周反馈</button>`:''}<details><summary>查看提交原文</summary><pre class="submission-original">${esc(r.submission)}</pre></details></details>`).join(''):'<p class="quiet">还没有成果记录。</p>';
+  $('#review-history').innerHTML=reviews.length?reviews.slice().reverse().map(r=>`<details class="resource-fold"><summary>${esc(reviewTitle(r))} · ${esc(verdictLabel[r.review.verdict]||r.review.verdict)}${r.applied?' · 已应用':''}</summary>${feedbackHTML(r)}${canApplySaved(r)?`<button type="button" class="secondary" data-apply-saved-review="${esc(r.id)}">应用这条本周反馈</button>`:''}<details><summary>查看提交原文</summary><pre class="submission-original" data-no-translate>${esc(r.submission)}</pre></details></details>`).join(''):'<p class="quiet">还没有成果记录。</p>';
   document.querySelectorAll('[data-apply-saved-review]').forEach(button=>button.addEventListener('click',()=>{
     if(busy)return;const record=reviews.find(r=>r.id===button.dataset.applySavedReview);if(!record||!canApplySaved(record)){notify('该周计划或反馈已变化，请重新评价。');return;}
     const nextPlan=JSON.parse(JSON.stringify(plan)),index=nextPlan.weeks.findIndex(w=>matchingWeek(w,record.week)),nextCompleted={...completed};
@@ -517,7 +519,7 @@ $('#submission-task').addEventListener('change',()=>{
 $('#collect-week-logs').addEventListener('click',()=>{
   const week=plan?.weeks?.[selectedWeekIndex()];if(!week){notify('请先选择一周。');return;}
   try{const logs=window.GrowthMemory?.load()||[],summary=window.WorkspaceData?.weeklyJournal(logs,contestId,week)||'';if(!summary){notify('该周还没有当前竞赛的每日记录。可以先记录进度，或直接粘贴成果。');return;}
-    const old=$('#submission-text').value;if(old&&!confirm('将本周记录追加到现有草稿后，原内容保留。是否继续？'))return;
+    const old=$('#submission-text').value;if(old&&!localConfirm('将本周记录追加到现有草稿后，原内容保留。是否继续？'))return;
     const next=(old?old+'\n\n':'')+summary;if(next.length>12000){notify('合并后超过12,000字符，请先精简当前草稿。原内容未改变。');return;}
     $('#submission-text').value=next;submissionDrafts[weekKey(week)]=next;save();notify('已汇总本周记录，请补充成果与验证证据后提交。');
   }catch(e){notify(e.message);}
@@ -535,7 +537,7 @@ $('#submission-file').addEventListener('change',async event=>{
     const text=await file.text();
     if(text.length>12000||text.includes('\u0000'))throw new Error('请导入不超过12,000字符的文本文件。');
     if(taskId!==$('#submission-task').value||previous!==$('#submission-text').value){notify('周次或草稿已变化，请重新导入。');return;}
-    if($('#submission-text').value&&!confirm('导入文件将替换当前成果草稿，是否继续？'))return;
+    if($('#submission-text').value&&!localConfirm('导入文件将替换当前成果草稿，是否继续？'))return;
     $('#submission-text').value=text;
     const week=plan?.weeks?.[selectedWeekIndex()];if(week){submissionDrafts[weekKey(week)]=text;save();}
     notify('已导入文本，检查内容后点击“提交并评价”。');
@@ -552,7 +554,7 @@ $('#submission-form').addEventListener('submit',async event=>{
   $('#submit-review').disabled=true;$('#generate').disabled=$('#template').disabled=true;
   $('#cancel-review').hidden=false;$('#review-status').textContent='正在综合检查本周全部成果…';$('#review-feedback').innerHTML='';
   try {
-    const result=await api('/api/weeks/review',{contest_id:contestId,profile:profile(),plan,week_index:weekIndex,completed,submission:text,weekly_hours:Number($('#weekly-hours').value)},reviewController);
+    const result=await api('/api/weeks/review',{contest_id:contestId,language:document.documentElement?.lang==='en'?'en':'zh-CN',profile:profile(),plan,week_index:weekIndex,completed,submission:text,weekly_hours:Number($('#weekly-hours').value)},reviewController);
     reviews=[...reviews,result.record].slice(-50);save();renderReviewHistory();
     if(selectedWeekIndex()!==weekIndex) return;
     $('#review-entry').open=result.record.review.verdict==='review_incomplete';

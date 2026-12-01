@@ -159,9 +159,52 @@
     byChinese[entry.zhShort] = entry.short;
     byChinese[entry.zhReason] = entry.reason;
   }
+  const remember=(original, english)=>{if(original && english && /[\u3400-\u9fff]/.test(original))byChinese[original]=english;};
+  const genericDeliverables=[
+    'List the problem, rules and prerequisites and set one training goal.',
+    'Submit a reviewable plan, code or draft with steps and evidence.',
+    'Record a comparison or simulation, errors and evidence of improvement.',
+    'Submit a complete work package and presentation; check the current rules.'
+  ];
+  function registerContest(c, resources=[]) {
+    const english=byId[c.id], details=root.JingxuCatalogCopy?.[c.id];
+    if (!english) return; // Future unverified discoveries retain their original names.
+    remember(c.description,details?.description || english.reason);
+    remember(c.scope,details?.scope || 'Prepare for your chosen track under the current rules. Confirm eligibility and team requirements with your university.');
+    remember(c.pending,details?.pending || 'The current edition’s full schedule is unavailable. Check official notices and your university’s selection process.');
+    remember(c.registration_reference?.note,details?.reference);
+    for(const tag of c.tags||[])remember(tag,root.JingxuTagEnglish?.[tag]);
+    (c.learning_path||[]).forEach((step,i)=>{
+      const stage=details?.stages?.[i] || `Training stage ${i+1}`;
+      remember(step.stage,stage);
+      remember(step.action,details?.actions?.[i] || `Practice ${stage.toLowerCase()} for this competition.`);
+      remember(step.deliverable,details?.deliverables?.[i] || genericDeliverables[i%4]);
+    });
+    (c.timeline||[]).forEach((event,i)=>{
+      const copy=details?.timeline?.[i];
+      if(copy){remember(event.label,copy[0]);remember(event.date,copy[1]);remember(event.detail,copy[2]);}
+    });
+    for (const resource of resources) {
+      const topic=(c.learning_path||[]).find(step=>step.resource_id===resource.id)?.stage;
+      const stage=details?.stages?.[(c.learning_path||[]).findIndex(step=>step.resource_id===resource.id)];
+      let title=resource.id==='official' ? `${english.short} · Official website` :
+        resource.id==='reference' ? 'Competition date reference' :
+        resource.id==='papers' ? `${english.short} · Paper database` :
+        resource.id.startsWith('course-') || resource.id.startsWith('extended-course-') ? `${stage || english.short} · Course search` :
+        ({'python-guide':'Python tutorial','pandas-guide':'pandas tutorials','scipy-guide':'SciPy optimization tutorial','stm32-guide':'STM32 developer resources','mooc-platform':'China University MOOC','xuetang-platform':'XuetangX','mit-ocw':'MIT OpenCourseWare','kaggle-learn':'Kaggle Learn','mooc':'China University MOOC','xuetang':'XuetangX'})[resource.id];
+      if(!title)title=`${english.short} · ${root.JingxuEnglishExtra?.[resource.type] || 'Learning resource'} (${resource.id})`;
+      remember(resource.title,title);
+      const note = resource.id==='official' ? 'Check the latest track, eligibility, deadlines and submission requirements at the official source.' :
+        resource.id==='reference' ? (details?.reference || 'Check the original notice for the date reference.') :
+        resource.type==='文献入口' ? 'Search for literature on this topic; check access through your university.' :
+        'Check the source for course content, prerequisites and current availability.';
+      remember(resource.note,note);
+    }
+  }
   root.ContestTranslations = {
-    byId,
+    byId, registerContest, registerCatalog: items=>items.forEach(c=>registerContest(c)),
     translate: text => byChinese[text],
+    replaceKnown: text => Object.entries(byChinese).sort((a,b)=>b[0].length-a[0].length).reduce((out,[zh,en])=>out.replaceAll(zh,en),text),
     searchText: id => { const entry=byId[id]; return entry ? `${entry.name} ${entry.short} ${entry.reason}` : ''; }
   };
 })(window);
