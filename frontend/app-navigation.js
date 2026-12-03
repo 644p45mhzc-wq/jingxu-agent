@@ -5,6 +5,7 @@
  const detail=location.pathname.startsWith('/competitions/'),current=detail?decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()):null;
  const knowledge = location.pathname === '/knowledge';
  let catalog = [], coach = false, mobileMenuOpen = false;
+ let wasContributing = false;
  let joinedCount = root.ContestLibrary?.participating?.().length || 0;
  let joinedMarkup;
  const groupState = {};
@@ -42,6 +43,7 @@
            <a href="/#plan-calendar" data-nav-page="calendar">总日历</a>
            <a href="/#participating" data-nav-page="participating">正在参加比赛</a>
            <div id="nav-joined" class="joined-contests"></div>
+           <a id="nav-contribute" href="/knowledge?view=contribute" data-nav-page="contribute">共建知识库</a>
          </div>
        </details>
        <details class="app-nav-group" data-nav-group="growth">
@@ -52,7 +54,6 @@
            <a href="/#growth-summary" data-nav-page="summary">成长总结</a>
          </div>
        </details>
-       <a class="app-nav-main" data-nav-section="knowledge" href="/knowledge">赛事知识库</a>
      </nav>
      <p class="sidebar-caption">从选择比赛，到记录成长。</p>`;
    if (languageSwitch && sidebar.append) sidebar.append(languageSwitch);
@@ -70,17 +71,28 @@
  }
  function renderSidebar() {
    const view = homeView(location.hash);
+   const params = knowledge ? new URLSearchParams(location.search) : null;
+   const contributing = params?.get('view') === 'contribute';
+   const contest = current || params?.get('contest');
+   const contributeLink = document.getElementById('nav-contribute');
+   if (contributeLink) {
+     contributeLink.href = '/knowledge?view=contribute' + (contest ? '&contest=' + encodeURIComponent(contest) : '');
+   }
    let section = 'discover', page = '';
-   if (knowledge) section = 'knowledge';
-   else if (detail) {
+   if (contributing) {
+     section = 'preparation';
+     page = 'contribute';
+     if (!wasContributing) rememberGroup(section, true);
+   } else if (detail) {
      if (!['info', 'materials'].includes(detailView(location.hash))) {
        section = 'preparation';
        page = 'contest-' + current;
      }
-   } else if (view !== 'discover') {
+   } else if (!knowledge && view !== 'discover') {
      section = ['calendar', 'participating'].includes(view) ? 'preparation' : 'growth';
      page = view;
    }
+   wasContributing = contributing;
    const joined = catalog.filter(contest => root.ContestLibrary?.isParticipating(contest.id));
    const markup = joined.map(contest =>
      `<a href="/competitions/${encodeURIComponent(contest.id)}" data-nav-page="contest-${esc(contest.id)}">${esc(contest.short)}</a>`
@@ -145,6 +157,7 @@
  root.AppNavigation={sync,homeView,detailView};
  root.addEventListener('hashchange',()=>{setMobileMenu(false);sync();root.scrollTo?.({top:0,behavior:detail?'instant':'smooth'});});
  root.addEventListener('contest-library-change',sync);
+ if (knowledge) root.addEventListener('jingxu-knowledge-view-change', () => { setMobileMenu(false); renderSidebar(); });
  document.querySelector('#coach-toggle')?.addEventListener('click',()=>{coach=!coach;sync();});
  document.querySelector('#coach-close')?.addEventListener('click',()=>{coach=false;sync();});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&coach){coach=false;sync();document.querySelector('#coach-toggle')?.focus();}});

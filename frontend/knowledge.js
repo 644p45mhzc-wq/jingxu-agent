@@ -22,19 +22,21 @@
   };
   function readView() {
     const params = new URLSearchParams(location.search);
-    const mine = params.get('view') === 'mine';
-    const contestId = mine ? '' : params.get('contest') || '';
+    const scope = ['mine','contribute'].includes(params.get('view')) ? params.get('view') : 'peers';
+    const contestId = scope === 'mine' ? '' : params.get('contest') || '';
     const kind = ['resource', 'pitfall'].includes(params.get('kind')) ? params.get('kind') : '';
     const topic = Object.hasOwn(topicNames, params.get('topic')) ? params.get('topic') : '';
     let mode = 'all';
-    if (!mine && (contestId || params.get('browse') === 'contest')) mode = 'contest';
-    else if (!mine && (kind || topic || params.get('browse') === 'content')) mode = 'content';
-    return {scope:mine ? 'mine' : 'peers', mode, contestId, kind:mode === 'content' ? kind : '', topic:mode === 'content' ? topic : ''};
+    if (scope === 'peers' && (contestId || params.get('browse') === 'contest')) mode = 'contest';
+    else if (scope === 'peers' && (kind || topic || params.get('browse') === 'content')) mode = 'content';
+    return {scope, mode, contestId, kind:mode === 'content' ? kind : '', topic:mode === 'content' ? topic : ''};
   }
   function viewURL({scope, mode, contestId, kind, topic}) {
     const params = new URLSearchParams();
-    if (scope === 'mine') params.set('view', 'mine');
-    else if (mode === 'contest' && contestId) params.set('contest', contestId);
+    if (scope === 'mine' || scope === 'contribute') {
+      params.set('view', scope);
+      if (scope === 'contribute' && contestId) params.set('contest', contestId);
+    } else if (mode === 'contest' && contestId) params.set('contest', contestId);
     else if (mode && mode !== 'all') {
       params.set('browse', mode);
       if (kind) params.set('kind', kind);
@@ -58,7 +60,7 @@
   function notice(message) { el('action-status').textContent = message; }
   function errorText(error) { return error?.message || text('操作失败，请重新尝试。', 'The request failed. Try again.'); }
   function fillContests() {
-    const editing = el('share-contest').value || draft.contestId || view.contestId;
+    const editing = el('share-contest').value || draft.contestId || (view.scope === 'contribute' ? view.contestId : '');
     el('share-contest').replaceChildren(new Option(text('请选择比赛', 'Choose a competition'), ''),
       ...contests.map(contest => new Option(contestName(contest.id), contest.id)));
     el('share-contest').value = editing;
@@ -73,6 +75,17 @@
     else link.removeAttribute('aria-current');
   }
   function renderView() {
+    const contribute = view.scope === 'contribute';
+    const heading = contribute ? text('共建知识库', 'Contribute to the Knowledge Base')
+      : text('赛事知识库', 'Competition Knowledge Base');
+    document.title = heading + text(' · 竞序', ' · Jingxu');
+    el('page-heading').textContent = heading;
+    el('page-description').textContent = contribute
+      ? text('选一场比赛，分享你的备赛资料、比赛经验或踩坑故事。', 'Choose a competition and share your resources, experience or lessons learned.')
+      : text('按比赛找资料，看看复旦同学分享的参赛经验和踩坑故事。', 'Explore resources and first-hand competition experience shared by Fudan students.');
+    el('composer').hidden = el('manage-link').hidden = !contribute;
+    el('library').hidden = contribute;
+    if (contribute) return;
     const mine = view.scope === 'mine';
     const content = view.mode === 'content';
     if (!mine) lastPeerURL = viewURL(view);
@@ -101,13 +114,19 @@
     }
   }
   async function syncView() {
+    const wasContributing = view.scope === 'contribute';
     view = readView();
     if (contests.length && view.contestId && !contests.some(c => c.id === view.contestId)) {
       view.contestId = '';
       history.replaceState(null, '', viewURL(view));
       notice(text('未找到指定赛事，请从目录选择。', 'Competition not found. Choose one from the directory.'));
     }
+    if (view.scope === 'contribute' && !draft.contestId && view.contestId) {
+      el('share-contest').value = view.contestId;
+    }
     renderView();
+    if (wasContributing !== (view.scope === 'contribute')) el('page-heading').focus();
+    window.dispatchEvent(new CustomEvent('jingxu-knowledge-view-change', {detail:{scope:view.scope}}));
     await loadFeed();
   }
   function navigate(address) {
@@ -135,28 +154,10 @@
       el('draft-status').textContent += text(' 附件需重新选择：', ' Reselect the attachment: ') + draft.fileName;
     }
   }
-  function openComposer() {
-    el('composer').hidden = false;
-    el('share').setAttribute('aria-expanded', 'true');
-    const hasContent = Boolean(el('title').value || el('body').value || el('url').value || draft.fileName);
-    if (!hasContent && !draft.contestId) el('share-contest').value = view.contestId;
-    if (!hasContent && !draft.kind) {
-      el('share-kind').value = view.kind || 'resource';
-      el('share-topic').value = view.topic || suggestedTopic(el('share-kind').value);
-      customTopic = Boolean(view.topic);
-    }
-    refreshBodyLabel();
-    el('composer').scrollIntoView({block:'start'});
-    el('title').focus({preventScroll:true});
-  }
-  function closeComposer() {
-    el('composer').hidden = true;
-    el('share').setAttribute('aria-expanded', 'false');
-    el('share').focus({preventScroll:true});
-  }
   function renderComposer() {
     el('publish').disabled = phase !== 'ready' || publishing || !contests.length;
-    el('draft-fields').disabled = el('close').disabled = publishing;
+    el('draft-fields').disabled = publishing;
+    el('compose-retry').hidden = phase !== 'error';
     el('publish-note').textContent = publishing ? text('正在发布…', 'Publishing…')
       : phase === 'unconfigured' ? text('知识库尚未连接，当前可保存草稿。', 'The library is not connected yet. You can save a draft.')
       : phase === 'error' ? text('连接失败，重新加载后可发布。', 'Connection failed. Retry to publish.') : '';
@@ -222,7 +223,7 @@
     el('feed-status').hidden = directory && phase === 'ready';
     let message = '';
     if (phase === 'loading' || feedPhase === 'loading' && phase === 'ready') message = text('正在读取分享…', 'Loading contributions…');
-    else if (phase === 'unconfigured') message = text('线上知识库尚未连接。你可以先写分享，文字会作为草稿保存在本浏览器。', 'The online library is not connected yet. You can write a contribution and save a draft in this browser.');
+    else if (phase === 'unconfigured') message = text('线上知识库尚未连接。', 'The online library is not connected yet.');
     else if (phase === 'error' || feedPhase === 'error') message = text('暂时无法读取知识库。', 'Could not load the library. ') + feedError;
     else if (!entries.length && view.scope === 'mine') message = text('你还没有发布分享。', 'You haven’t published a contribution yet.');
     else if (!entries.length) message = text('这里还没有同学分享。', 'No classmates’ contributions here yet.');
@@ -230,6 +231,7 @@
   }
   async function loadFeed(more = false) {
     const ticket = ++request;
+    if (view.scope === 'contribute') return;
     if (!more) { entries = []; hasMore = false; }
     feedPhase = 'loading'; renderFeed();
     if (phase !== 'ready' || (view.mode === 'contest' && !view.contestId)) return;
@@ -259,7 +261,6 @@
     renderComposer(); await syncView();
   }
   function translatePage() {
-    document.title = text('赛事知识库 · 竞序', 'Competition Knowledge Base · Jingxu');
     document.querySelectorAll('.kb-main [data-en]').forEach(item => {
       if (!item.dataset.zh) item.dataset.zh = item.textContent;
       item.textContent = text(item.dataset.zh, item.dataset.en);
@@ -286,9 +287,7 @@
     draft.fileName = el('file').files[0]?.name || '';
     rememberDraft();
   });
-  el('share').addEventListener('click', openComposer);
-  el('close').addEventListener('click', closeComposer);
-  el('library').addEventListener('click', event => {
+  document.querySelector('.kb-main').addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (link.origin !== location.origin || link.pathname !== '/knowledge' || link.target) return;
@@ -297,6 +296,7 @@
   window.addEventListener('popstate', syncView);
   el('more').addEventListener('click', () => loadFeed(true));
   el('retry').addEventListener('click', () => phase === 'error' ? start() : loadFeed());
+  el('compose-retry').addEventListener('click', start);
   window.addEventListener('knowledge-auth-change', event => {
     const changed = user?.id !== event.detail?.id;
     user = event.detail;
@@ -335,7 +335,7 @@
       await client.publish(payload);
       el('share-form').reset(); draft = {}; customTopic = false;
       try { localStorage.removeItem(draftKey); } catch {}
-      el('draft-status').textContent = ''; closeComposer();
+      el('draft-status').textContent = ''; refreshBodyLabel();
       notice(text('分享已发布。', 'Contribution published.'));
       if (view.scope === 'mine') await loadFeed();
       else await navigate(viewURL({scope:'mine'}));

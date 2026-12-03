@@ -51,6 +51,7 @@ const interfaceEnglish = {"复旦赛事知识库":"Fudan Competition Knowledge B
   "竞序 · 大学生备赛助手": "Jingxu · Student competition planner",
   "发现适合你的竞赛": "Find your next competition",
   "我的备赛": "My preparation",
+  "共建知识库": "Contribute to the knowledge base",
   "我的成长": "My growth",
   "赛事知识库": "Competition Knowledge Base",
   "查看赛事知识库": "View the competition knowledge base",
