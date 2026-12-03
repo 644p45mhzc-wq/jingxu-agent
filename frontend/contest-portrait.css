@@ -1,0 +1,205 @@
+/* Public competition overview. The preparation workspace keeps its own layout. */
+#workspace {
+  --portrait-ink: #193d32;
+  --portrait-muted: #51685e;
+  --portrait-rule: #d7e2d9;
+}
+#contest-info .directory-back,
+#contest-info #information-intro { display: none; }
+#contest-info .contest-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+#contest-info .contest-foot { flex-wrap: wrap; gap: 6px; }
+#library-status:empty { display: none; }
+#workspace:has(#competition-information:not([hidden])) {
+  max-width: 1400px;
+  box-sizing: border-box;
+}
+#workspace:has(#competition-information:not([hidden])) #contest-info {
+  display: grid;
+  gap: 0;
+  min-height: 0;
+  padding: 0 0 20px;
+  border: 0;
+  border-bottom: 1px solid var(--portrait-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--portrait-ink);
+  overflow: visible;
+}
+#workspace:has(#competition-information:not([hidden])) #contest-info .contest-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 18px;
+}
+#workspace:has(#competition-information:not([hidden])) #contest-info .contest-top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--portrait-muted);
+  font-size: .875rem;
+  text-decoration: none;
+}
+#workspace:has(#competition-information:not([hidden])) #contest-info .contest-top a:hover { text-decoration: underline; }
+#workspace:has(#competition-information:not([hidden])) #contest-short { display: none; }
+#workspace:has(#competition-information:not([hidden])) #contest-title {
+  margin: 0;
+  max-width: 36em;
+  color: var(--portrait-ink);
+  font: 700 clamp(1.9rem, 2.8vw, 2.65rem)/1.3 var(--site-font);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+#workspace:has(#competition-information:not([hidden])) #information-intro {
+  display: block;
+  max-width: 68ch;
+  margin: 9px 0 18px;
+  color: var(--portrait-muted);
+  font-size: 1rem;
+}
+#workspace:has(#competition-information:not([hidden])) #contest-tags { display: flex; margin: 0; }
+#workspace:has(#competition-information:not([hidden])) #contest-tags span {
+  color: #3a594a;
+  background: #e7eee7;
+  border: 0;
+  border-radius: 5px;
+  padding: 3px 9px;
+  font-size: .8rem;
+}
+#contest-library-actions .contest-actions { margin: 0; }
+#workspace:has(#competition-information:not([hidden])) #contest-library-actions button {
+  padding: 7px 14px;
+  color: var(--portrait-ink);
+  background: #fff;
+  border: 1px solid #becdc2;
+  border-radius: 7px;
+  font-size: .875rem;
+}
+#workspace:has(#competition-information:not([hidden])) #contest-library-actions .participate-button {
+  background: var(--portrait-ink);
+  color: #fff;
+  border-color: transparent;
+}
+#workspace:has(#competition-information:not([hidden])) #library-status { color: var(--portrait-muted); }
+#competition-information.panel {
+  margin: 0;
+  padding: 24px 0 0;
+  border: 0;
+  background: transparent;
+}
+#enter-preparation:not([hidden]) { display: inline-block; margin-bottom: 12px; }
+#competition-information #contest-portrait {
+  container-type: inline-size;
+  border: 1px solid var(--portrait-rule);
+  background: white;
+  border-radius: 14px;
+  padding: clamp(18px, 2.2vw, 32px);
+  margin: 0;
+}
+#competition-information h2 { margin: 0; font-size: 1.22rem; line-height: 1.4; color: var(--portrait-ink); }
+#competition-information .portrait-heading { display: block; margin: 0 0 20px; }
+#competition-information #portrait-title { font-size: clamp(1.35rem, 2vw, 1.7rem); }
+#portrait-summary { margin: 6px 0 0; font-size: .95rem; color: var(--portrait-muted); max-width: 76ch; }
+.portrait-layout {
+  display: grid;
+  grid-template-columns: minmax(225px, .85fr) minmax(0, 1.3fr);
+  align-items: stretch;
+  gap: clamp(20px, 2.3vw, 36px);
+}
+.portrait-atlas {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+  min-width: 0;
+  background: #e8efe5;
+  border-radius: 9px;
+  padding: clamp(16px, 2.6vw, 32px);
+}
+.portrait-cloud { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 8px; }
+.portrait-token {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #395e48;
+  font: 650 clamp(1.05rem, 1.5vw, 1.32rem)/1.45 var(--site-font);
+  overflow-wrap: anywhere;
+}
+.portrait-token:first-child { font-size: clamp(1.2rem, 1.8vw, 1.55rem); }
+.portrait-token:hover { background: #d5e3d1; }
+.portrait-token:focus-visible { outline: 3px solid #327052; outline-offset: 2px; }
+.portrait-token[aria-pressed="true"] { color: white; background: #244f3c; }
+#portrait-hint { margin: 0; color: #526957; text-align: center; font-size: .78rem; }
+.portrait-reading { min-width: 0; align-self: center; overflow-wrap: anywhere; }
+#competition-information #portrait-word { margin: 0; color: var(--portrait-ink); font-size: 1.18rem; }
+#portrait-meaning { color: #303f36; font-size: .99rem; line-height: 1.8; margin: 7px 0 16px; }
+.portrait-evidence { padding-inline-start: 13px; border-inline-start: 3px solid #bbceb8; }
+.portrait-source-kind { margin: 0; color: var(--portrait-muted); font-size: .76rem; font-weight: 600; }
+#portrait-quote { margin: 4px 0; font: 600 1rem/1.55 var(--site-font); color: #334d40; }
+.portrait-citation { font-size: .77rem; line-height: 1.65; color: var(--portrait-muted); }
+.portrait-citation cite { font-style: normal; }
+.portrait-citation a { display: inline-block; margin-inline-start: .4em; text-underline-offset: 3px; }
+.info-references {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.5vw, 54px);
+  margin-top: 26px;
+}
+.info-references > section { min-width: 0; }
+.reference-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
+.reference-heading a, .info-schedule a { font-size: .8rem; text-underline-offset: 3px; }
+.info-links, .info-schedule { margin: 12px 0 0; border-top: 1px solid #bccdc1; }
+.info-links a {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 2px 12px;
+  align-items: center;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--portrait-rule);
+  color: var(--portrait-ink);
+  text-decoration: none;
+}
+.info-links a > span { color: var(--portrait-muted); font-size: .73rem; grid-column: 1; }
+.info-links a > strong { font-size: .92rem; font-weight: 580; line-height: 1.5; grid-column: 1; }
+.info-links a::after { content: "↗"; grid-area: 1 / 2 / 3; color: #587562; }
+.info-links a:hover strong, .info-links a:focus-visible strong { text-decoration: underline; }
+.knowledge-contest-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 7px;
+  background: #e7eee7;
+  color: var(--portrait-ink);
+  text-decoration: none;
+}
+.knowledge-contest-link span { font-size: .8rem; }
+.knowledge-contest-link strong { font-size: .86rem; }
+.knowledge-contest-link:hover strong { text-decoration: underline; }
+.info-schedule { padding: 0; list-style: none; }
+.info-schedule li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 1px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--portrait-rule); }
+.info-schedule strong { grid-column: 1; font-size: .95rem; color: var(--portrait-ink); }
+.info-schedule li > span { grid-column: 1; font-size: .85rem; color: var(--portrait-muted); }
+.info-schedule li > a { grid-area: 1 / 2 / 3; }
+#competition-information .info-references .quiet { margin: 8px 0 0; color: var(--portrait-muted); font-size: .79rem; }
+@container (max-width: 620px) {
+  .portrait-layout { grid-template-columns: 1fr; gap: 16px; }
+  .portrait-atlas { gap: 8px; padding: 12px; }
+}
+@media (max-width: 850px) {
+  .info-references { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 600px) {
+  #workspace:has(#competition-information:not([hidden])) #contest-info { padding-bottom: 16px; }
+  #workspace:has(#competition-information:not([hidden])) #contest-info .contest-top { margin-bottom: 10px; }
+  #workspace:has(#competition-information:not([hidden])) #contest-title { font-size: 1.75rem; }
+  #workspace:has(#competition-information:not([hidden])) #information-intro { margin: 6px 0 12px; font-size: .91rem; }
+  #competition-information.panel { padding-top: 16px; }
+  #competition-information .portrait-heading { margin-bottom: 14px; }
+  #contest-info .contest-toolbar { gap: 10px; }
+}

@@ -1,0 +1,46 @@
+{
+  "summary": "选好可测的物理量以后，能否重复测到、怎样解释偏差、镜头能否拍清过程，都值得在做装置时一起考虑。",
+  "summary_en": "Choose an observable quantity, then plan how to repeat the measurement, explain variation and show the setup in action.",
+  "terms": [
+    {
+      "label": "器材可得性",
+      "label_en": "Available equipment",
+      "meaning": "第十一届参赛通知明确由队员自备器材。选题前先列出已有仪器、需借用的设备和可用时段，优先试做最依赖设备的那一步。",
+      "meaning_en": "The 11th-edition notice asked entrants to supply equipment. List what you can access and for how long, then try the most equipment-dependent step early.",
+      "field": "excerpts.0",
+      "quote": "参赛队员自备设备、器材和作品"
+    },
+    {
+      "label": "测量方案",
+      "label_en": "Measurement plan",
+      "meaning": "画出从被测现象到读数的过程，注明每个读数的单位。先做一次小范围试测，确认装置的分辨能力够用。",
+      "meaning_en": "Draw the path from the physical phenomenon to the recorded reading, with units. Run a small trial to check whether the resolution is adequate.",
+      "field": "learning_path.1.stage",
+      "quote": "装置与测量方案"
+    },
+    {
+      "label": "重复测量",
+      "label_en": "Repeatability",
+      "meaning": "在同一设置下保留多次原始读数，看看离散程度；改变一个条件再测，区分固定偏差与偶然波动。",
+      "meaning_en": "Keep repeated readings under the same setup to see the spread. Change one condition to investigate a persistent offset.",
+      "field": "learning_path.2.stage",
+      "quote": "误差分析与重复实验"
+    },
+    {
+      "label": "镜头里的读数",
+      "label_en": "Readouts on camera",
+      "meaning": "演示视频可以把装置动作和读数变化放进同一段连续画面。请没做过实验的人试看片段，确认他能指出测到了什么。",
+      "meaning_en": "Capture the apparatus and changing readout in one take. Ask a viewer unfamiliar with the experiment to identify what was measured.",
+      "field": "learning_path.3.stage",
+      "quote": "报告与演示视频"
+    }
+  ],
+  "excerpts": [
+    {
+      "kind": "official",
+      "title": "常州工学院 · 第十一届物理实验竞赛参赛通知（2025）",
+      "url": "https://dczx.czu.cn/2025/0410/c1781a159175/page.htm",
+      "text": "参赛队员自备设备、器材和作品"
+    }
+  ]
+}

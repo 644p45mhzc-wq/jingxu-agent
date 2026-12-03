@@ -1,0 +1,62 @@
+{
+  "summary": "以软件类程序设计为例，先用一轮独立限时做题找出耗时最多的环节，再决定下一轮练算法、调试还是选题。",
+  "terms": [
+    {
+      "label": "科目大纲",
+      "meaning": "先锁定报名科目并找出对应大纲，再决定练哪套题。软件、电子和人工智能各有准备方向，科目不同也要分别核对安排。",
+      "field": "scope",
+      "quote": "本页模板以软件类程序设计备赛为起点；电子、人工智能等赛项需选择对应大纲。第十七届通知使用“蓝桥杯全国大学生软件和信息技术大赛”名称。",
+      "label_en": "Subject syllabus",
+      "meaning_en": "Confirm your exact subject and its syllabus before picking a practice set. Software, electronics and AI events have different requirements and schedules."
+    },
+    {
+      "label": "最后提交版本",
+      "meaning": "第十六届省赛软件赛的操作说明写明重复提交以最后一次为准。训练时也做一次交卷前核对，把提交框里的程序与最后通过自测的版本对一遍。",
+      "label_en": "Final submission",
+      "meaning_en": "The 16th provincial software round counted the last submission. Practice checking that the code in the submission box matches the version that passed your final tests.",
+      "field": "excerpts.0",
+      "quote": "答案可多次提交，系统以最后一次提交为准。"
+    },
+    {
+      "label": "复杂度",
+      "meaning": "为一道已经写对的题估算运算次数，试着放大输入规模，看看耗时会怎样变化，再决定是否需要换算法。",
+      "field": "learning_path.1.deliverable",
+      "quote": "提交可运行解答，解释复杂度并补充边界测试。",
+      "label_en": "Time complexity",
+      "meaning_en": "Estimate the operation count for a solved problem, then try larger inputs. Use the change in running time to decide whether you need another algorithm."
+    },
+    {
+      "label": "边界用例",
+      "meaning": "给每道题补上题目允许的最小输入、临界值或重复数据，用这些用例重跑自己的程序，把导致错误的输入留下。",
+      "field": "learning_path.1.deliverable",
+      "quote": "提交可运行解答，解释复杂度并补充边界测试。",
+      "label_en": "Edge cases",
+      "meaning_en": "Try the smallest valid input, boundary values or repeated data as appropriate. Keep any input that reveals a bug and rerun it after fixing the program."
+    },
+    {
+      "label": "独立完成率",
+      "meaning": "做真题时分别记下独立完成、看提示后完成和未完成的题，用第一次独立作答的结果决定下一轮专项训练。",
+      "field": "learning_path.2.deliverable",
+      "quote": "按本周时间预算选题，记录独立完成率、用时和错误类型。",
+      "label_en": "Unaided solve rate",
+      "meaning_en": "Distinguish problems solved unaided, solved with a hint and left unsolved. Use the first attempt to choose what to practice next."
+    },
+    {
+      "label": "考场取舍",
+      "meaning": "从模拟记录里找出卡住最久的一题，写下当时可以改做哪题、什么时候回头检查，再在下一轮限时练习里试这个顺序。",
+      "field": "learning_path.3.deliverable",
+      "quote": "提交错题改进对照表与考场时间分配方案。",
+      "label_en": "Time allocation",
+      "meaning_en": "Find the problem that held you up longest in a mock round. Decide when you could switch problems and return to it, then test that sequence in the next round."
+    }
+  ],
+  "summary_en": "For software programming events, use an unassisted timed set to find what costs the most time. Then choose whether to practice algorithms, debugging or problem selection.",
+  "excerpts": [
+    {
+      "kind": "official",
+      "title": "蓝桥杯组委会·第十六届省赛软件赛操作说明（C/C++ 程序设计大学 A 组示例）",
+      "url": "https://x-static.lanqiao.cn/upload/202504/courseimg/6bba9a33-659b-4ad2-8b65-595a134cd94c.pdf#page=9",
+      "text": "答案可多次提交，系统以最后一次提交为准。"
+    }
+  ]
+}

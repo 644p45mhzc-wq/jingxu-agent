@@ -1,0 +1,62 @@
+{
+  "summary": "先选定作品类别和使用场景，再做出一段别人能独立体验的核心流程，最后按该类别的要求整理展示材料。",
+  "terms": [
+    {
+      "label": "类别规范",
+      "meaning": "用一句话说明作品属于哪个类别，再逐条核对当届主题和所需材料。软件作品与数字媒体作品要分别查对应规范。",
+      "field": "scope",
+      "quote": "包含软件、人工智能、物联网、数字媒体等类别。模板以作品开发为起点，主题与提交材料按所选类别核对。",
+      "label_en": "Category rules",
+      "meaning_en": "Name the category in one sentence and check the theme and required files for the current edition. Software and digital media entries have their own specifications."
+    },
+    {
+      "label": "两位作者到场",
+      "meaning": "2026 年国赛现场答辩要求至少两位作品作者到场。组队时提前确认能到场的人，让两位作者分别练习演示自己的部分，并能说明两部分如何配合。",
+      "label_en": "Two authors on site",
+      "meaning_en": "The 2026 national final required at least two authors at the live defense. Confirm availability early and have both authors rehearse their own contributions and how they fit together.",
+      "field": "excerpts.0",
+      "quote": "至少2名的本作品作者到现场答辩"
+    },
+    {
+      "label": "可演示流程",
+      "meaning": "先做一条从打开作品到完成核心任务的路径，同时记下代码、图片或音频素材的来源，后续做说明文档时可直接回查。",
+      "field": "learning_path.1.deliverable",
+      "quote": "提交可演示原型和最小功能，记录技术及素材来源。",
+      "label_en": "Working demo",
+      "meaning_en": "Build one path from opening the entry to completing its core task. Record sources of code, images and audio as you go for the final documentation."
+    },
+    {
+      "label": "迭代对照",
+      "meaning": "找一个目标用户试用同一项任务，记录遇到的问题；修复后让他再试一次，保留改前改后的操作或画面对照。",
+      "field": "learning_path.2.deliverable",
+      "quote": "提交测试记录、问题修复清单与作品改进对比。",
+      "label_en": "Before and after",
+      "meaning_en": "Observe a target user completing one task. Fix a problem they encounter and have them try again. Keep the two attempts for comparison."
+    },
+    {
+      "label": "作品交付包",
+      "meaning": "按所选类别列出应交文件，安排一次模拟提交和演示。让一位没参与打包的同学照说明打开作品，观察会在哪一步卡住。",
+      "field": "learning_path.3.deliverable",
+      "quote": "对照类别规范提交作品、说明文档、演示视频和答辩稿。",
+      "label_en": "Submission package",
+      "meaning_en": "List the files your category requires and stage a mock submission. Ask someone outside the packaging process to open the entry using only the instructions."
+    },
+    {
+      "label": "分场决赛",
+      "meaning": "确定作品类别后，再查对应决赛区的具体安排；只有全国决赛月份时，暂缓据此预订出行。",
+      "field": "timeline.1.detail",
+      "quote": "参赛指南给出决赛窗口，各类别具体日期须查分赛区通知及后续调整。",
+      "label_en": "Final venues",
+      "meaning_en": "Once you know the category, check its regional final arrangements. Wait for venue-specific details before booking travel."
+    }
+  ],
+  "summary_en": "Pick a category and use case, build a core workflow that someone else can try unaided, then assemble the presentation materials for that category.",
+  "excerpts": [
+    {
+      "kind": "official",
+      "title": "中国大学生计算机设计大赛组委会《2026年4C国赛6个决赛现场的学生参赛指南》",
+      "url": "https://jsjds.blcu.edu.cn/info/1041/2734.htm",
+      "text": "至少2名的本作品作者到现场答辩"
+    }
+  ]
+}

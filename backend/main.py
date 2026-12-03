@@ -12,6 +12,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from backend.growth_memory import DailyLog, MemoryRequest, growth_summary
 from backend.catalog import CONTESTS, BY_ID, public_contest
+from backend.contest_portraits import contest_portrait
+from backend.knowledge import router as knowledge_router
 from backend.scheduling import preparation_schedule, today_shanghai, set_training_dates, date_windows
 from backend.chat_stream import stream_reply
 from backend.plan_adjustment import AdjustmentRequest, ExistingPlan, adjust_plan
@@ -29,6 +31,7 @@ if (ROOT / '.env').exists():
             os.environ.setdefault(key.strip(), value.strip().strip('\"').strip("'"))
 
 app = FastAPI(title='竞序 · 大学生备赛助手')
+app.include_router(knowledge_router)
 app.mount('/static', StaticFiles(directory=ROOT / 'frontend'), name='static')
 
 def get_contest(contest_id):
@@ -190,14 +193,22 @@ def chat_context(body):
     return result
 
 
+def frontend_page(filename: str):
+    return FileResponse(ROOT / 'frontend' / filename, headers={'Cache-Control': 'no-cache'})
+
+
 @app.get('/')
 def index():
-    return FileResponse(ROOT / 'frontend/home.html')
+    return frontend_page('home.html')
+
+@app.get('/knowledge')
+def knowledge_page():
+    return frontend_page('knowledge.html')
 
 @app.get('/competitions/{contest_id}')
 def competition_page(contest_id: str):
     get_contest(contest_id)
-    return FileResponse(ROOT / 'frontend/index.html')
+    return frontend_page('index.html')
 
 @app.get('/api/contests')
 def contests():
@@ -206,7 +217,8 @@ def contests():
 @app.get('/api/bootstrap')
 def bootstrap(contest_id: str = 'cumcm'):
     contest = get_contest(contest_id)
-    return {'configured': bool(get_deepseek_api_key()), 'contest': public_contest(contest), 'resources': contest['resources'], 'schedule': preparation_schedule(contest)}
+    return {'configured': bool(get_deepseek_api_key()), 'contest': public_contest(contest), 'resources': contest['resources'],
+            'schedule': preparation_schedule(contest), 'portrait': contest_portrait(contest)}
 
 
 @app.post('/api/chat')

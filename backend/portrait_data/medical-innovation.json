@@ -1,0 +1,46 @@
+{
+  "summary": "先判断手上是待检验的研究设想，还是已有证据的研究成果，再按对应赛道准备摘要与答辩。",
+  "summary_en": "Decide whether you have a study proposal or a completed result, then prepare the abstract and defence for the relevant entry type.",
+  "terms": [
+    {
+      "label": "设计或研究",
+      "label_en": "Design or research",
+      "meaning": "第十一届通知区分实验设计和创新研究。先列出团队已经取得的证据，再查本届两类作品的资格与材料要求，确定投哪一类。",
+      "meaning_en": "The 11th edition distinguished experimental design from original research. List the evidence you already have and check the current eligibility rules before selecting a category.",
+      "field": "excerpts.0",
+      "quote": "分实验设计和创新研究两大类别"
+    },
+    {
+      "label": "伦理核对",
+      "label_en": "Ethics review",
+      "meaning": "计划涉及人员、样本或受限数据时，先和导师查清适用的审核与授权。把等待时间写入计划，决定哪些材料现阶段能用于展示。",
+      "meaning_en": "If the project involves people, specimens or restricted data, check the applicable review and permissions with your supervisor and allow time for them.",
+      "field": "learning_path.1.stage",
+      "quote": "研究设计与伦理核对"
+    },
+    {
+      "label": "结论边界",
+      "label_en": "Scope of evidence",
+      "meaning": "对照摘要中的每条研究结论，指给队友看支持它的结果或图表。暂未验证的推测可以写进下一步计划，以免答辩时混淆。",
+      "meaning_en": "For each conclusion in the abstract, point to the result or figure supporting it. Put untested ideas in the next-steps section.",
+      "field": "learning_path.2.stage",
+      "quote": "数据与统计验证"
+    },
+    {
+      "label": "摘要答辩",
+      "label_en": "Defending the abstract",
+      "meaning": "请一位组外同学只读摘要，问他能否说出研究问题、方法和你们自己的贡献。把他最先追问的地方带入答辩练习。",
+      "meaning_en": "Ask someone outside the team to identify the question, method and contribution from the abstract alone. Rehearse the first point they ask about.",
+      "field": "learning_path.3.stage",
+      "quote": "摘要与答辩"
+    }
+  ],
+  "excerpts": [
+    {
+      "kind": "official",
+      "title": "浙江大学基础医学系 · 第十一届全国大学生医学创新大赛第一轮通知（2025）",
+      "url": "https://bms.zju.edu.cn/2025/0221/c85210a3018411/page.htm",
+      "text": "分实验设计和创新研究两大类别"
+    }
+  ]
+}

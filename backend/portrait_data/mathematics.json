@@ -1,0 +1,46 @@
+{
+  "summary": "先按自己的专业类别找对真题，再用限时整卷找出是知识缺口、推导卡壳，还是时间分配出了问题。",
+  "summary_en": "Start with a paper for your category. A timed attempt helps distinguish gaps in knowledge, proof technique and pacing.",
+  "terms": [
+    {
+      "label": "组别考纲",
+      "label_en": "Category syllabus",
+      "meaning": "第十七届浙江赛区通知列出的非数学专业类初赛内容是高等数学。选练习册前先对照本届类别和考试阶段，避免把决赛范围当成初赛重点。",
+      "meaning_en": "The 17th Zhejiang notice listed advanced mathematics for the non-math preliminary round. Check the current category and stage before choosing practice material.",
+      "field": "excerpts.0",
+      "quote": "初赛考试内容:高等数学。"
+    },
+    {
+      "label": "证明断点",
+      "label_en": "Gaps in a proof",
+      "meaning": "挑一道会算但写不全的题，把每一步用到的条件写在旁边。请同学指出第一处无法从前文推出的结论，然后单练那一步。",
+      "meaning_en": "Annotate each step of a problem you can solve but struggle to write up. Ask a peer to flag the first unsupported inference and practise that step.",
+      "field": "fit_reason",
+      "quote": "数学推导和解题能力"
+    },
+    {
+      "label": "整卷配时",
+      "label_en": "Time per problem",
+      "meaning": "做一套本组真题时标下每题开始和停笔的时间。复盘哪道题占掉了后面本能拿到的分数，据此练习何时跳题。",
+      "meaning_en": "Time each problem on a past paper for your category. Look for a long attempt that displaced a solvable question and practise moving on earlier.",
+      "field": "learning_path.2.stage",
+      "quote": "真题与限时训练"
+    },
+    {
+      "label": "错题重证",
+      "label_en": "Reworking mistakes",
+      "meaning": "隔天遮住答案重做错题，写下当初漏看的条件。换一道用同一条件的题，检验自己能否认出它。",
+      "meaning_en": "Redo a missed problem the next day without the solution. Then try another problem involving the overlooked condition.",
+      "field": "learning_path.3.stage",
+      "quote": "错题复盘与模拟"
+    }
+  ],
+  "excerpts": [
+    {
+      "kind": "official",
+      "title": "浙江省数学会 · 第十七届全国大学生数学竞赛浙江赛区通知（2025）",
+      "url": "https://www.cmathc.org.cn/sqtz/296.html",
+      "text": "初赛考试内容:高等数学。"
+    }
+  ]
+}

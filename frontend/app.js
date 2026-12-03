@@ -248,7 +248,9 @@ async function init() {
       $('#template').hidden = true;
     }
     const c = data.contest;
+    $('#knowledge-contest-link').href = '/knowledge?contest=' + encodeURIComponent(contestId);
     window.ContestTranslations?.registerContest(c,data.resources);
+    window.ContestPortrait?.render(data.portrait);
     const schedule = data.schedule;
     $('#schedule-summary').textContent = schedule ? `系统建议 ${schedule.start || ProfileStore.today()} 至 ${schedule.end || "所选结束日期"} · 每周 ${schedule.hours} 小时。可修改开始和结束日期。` : '';
     $('#weekly-hours').value = schedule.hours;
@@ -261,6 +263,9 @@ async function init() {
     document.title = `${c.name} · 竞序`;
     if(window.ContestLibrary) $('#contest-library-actions').innerHTML=window.ContestLibrary.controls(contestId);
     $('#contest-title').textContent = c.name;
+    $('#information-intro').textContent = c.description || c.fit_reason || '';
+    $('#information-scope').textContent = c.scope || '';
+    renderInformationSources(c, data.resources, data.portrait);
     $('#side-contest').textContent = c.name;
     $('#contest-short').textContent = c.short;
     $('#side-tags').textContent = c.tags.join(' / ');
@@ -271,7 +276,9 @@ async function init() {
       const link = document.createElement('a'); link.href = ref.source; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = '依据与说明 ↗'; link.title = ref.note;
       $('#contest-scope').appendChild(note); $('#contest-scope').appendChild(link);
     }
-    $('#contest-tags').innerHTML = [...(c.disciplines||[]).map(d=>d+'类'),...((c.disciplines||[]).length>1?['跨专业']:[]),...c.tags].map(t => `<span>${esc(t)}</span>`).join('');
+    const disciplines = c.disciplines || [];
+    const fields = disciplines.length > 1 ? ['跨专业'] : disciplines.map(d => d + '类');
+    $('#contest-tags').innerHTML = [...fields, ...c.tags].map(t => `<span>${esc(t)}</span>`).join('');
     $('#contest-source').href = $('#timeline-source').href = c.source;
     $('#pending-note').textContent = c.pending;
     renderChatHistory();
@@ -283,6 +290,35 @@ async function init() {
     renderReviewHistory();
     $('#generate').disabled = $('#template').disabled = $('#send').disabled = false;
   } catch(e) {notify(e.message);}
+}
+
+function renderInformationSources(contest, resources, portrait) {
+  const links = new Map();
+  function include(url, title, type) {
+    if (/^https?:\/\//i.test(url || '') && !links.has(url)) links.set(url, {url, title, type});
+  }
+  for (const term of portrait?.terms || []) {
+    if (term.source_kind === 'interview' || term.source_kind === 'official') {
+      include(term.source_url, term.source_title, term.source_kind === 'interview' ? '选手访谈' : '赛事文件');
+    }
+  }
+  for (const item of resources) {
+    if (['官方', '高校', '教育部', '组委会', '练习入口', '报名入口', '精选教程'].some(type => item.type?.includes(type))) {
+      include(item.url, item.title, item.type);
+    }
+  }
+  $('#info-links').innerHTML = [...links.values()].slice(0, 4).map(item =>
+    `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(item.type)}</span><strong>${esc(item.title)}</strong></a>`
+  ).join('');
+  const events = contest.timeline.map(event => ({
+    date: `${event.year} · ${event.date}`, label: event.label, url: event.source,
+  }));
+  const reference = contest.registration_reference;
+  if (reference) events.push({date: reference.label, label: '往年报名参考', url: reference.source});
+  $('#info-schedule').innerHTML = events.map(event =>
+    `<li><strong>${esc(event.date)}</strong><span>${esc(event.label)}</span><a href="${esc(event.url)}" target="_blank" rel="noopener noreferrer">查看依据 ↗</a></li>`
+  ).join('');
+  $('#info-schedule-note').textContent = contest.pending || '';
 }
 
 function eventDateLabel(event) {

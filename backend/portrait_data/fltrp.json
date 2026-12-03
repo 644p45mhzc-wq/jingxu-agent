@@ -1,0 +1,46 @@
+{
+  "summary": "同一个故事可以讲成演说、译成文字，也可以拍成短片；先选定语种和赛项，再按听众能否理解来改稿。",
+  "summary_en": "Choose a language and event first. Test whether your intended audience can follow the speech, translation or short film.",
+  "terms": [
+    {
+      "label": "听众视角",
+      "label_en": "Audience perspective",
+      "meaning": "找一位不熟悉话题的同学试听，请对方复述核心意思。听不懂的背景知识，往往比需要润色的单词更值得先改。",
+      "meaning_en": "Ask someone unfamiliar with the topic to retell your main point. Use what they missed to decide where the audience needs context.",
+      "field": "fit_reason",
+      "quote": "外语表达与跨文化沟通"
+    },
+    {
+      "label": "双语字幕",
+      "label_en": "Bilingual captions",
+      "meaning": "2026 年英语组短视频赛项要求双语字幕。剪第一版就叠上中英文，在手机上试读，看看镜头切走前能否读完。",
+      "meaning_en": "The 2026 English short-video event required bilingual captions. Add both languages to the first cut and check reading time on a phone.",
+      "field": "excerpts.0",
+      "quote": "须配中英双语字幕"
+    },
+    {
+      "label": "赛项分流",
+      "label_en": "Event selection",
+      "meaning": "试着把同一段材料做成一分钟演讲，再译成一段文字。比较自己在哪种表达里更能保留细节，再核对本校开设的赛项。",
+      "meaning_en": "Give a one-minute talk and translate a passage on the same topic. Compare where your meaning comes through best, then check the events your school offers.",
+      "field": "learning_path.1.stage",
+      "quote": "演讲或翻译训练"
+    },
+    {
+      "label": "限时复述",
+      "label_en": "Timed rehearsal",
+      "meaning": "演讲训练时录下限时版本，回听哪些句子因赶时间而含糊。删掉一个次要例子，再听结尾是否完整。",
+      "meaning_en": "Record a timed speech and listen for rushed sentences. Cut a minor example and see whether the conclusion now lands.",
+      "field": "learning_path.2.stage",
+      "quote": "限时模拟与反馈"
+    }
+  ],
+  "excerpts": [
+    {
+      "kind": "official",
+      "title": "外研社 · 2026 年英语组赛项方案",
+      "url": "https://ucc.fltrp.com/c/2026-04-15/541569.shtml",
+      "text": "须配中英双语字幕"
+    }
+  ]
+}

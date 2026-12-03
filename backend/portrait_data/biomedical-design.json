@@ -1,0 +1,52 @@
+{
+  "summary": "选一个具体使用场景，把使用者的困难写成可测试的指标，再用原型演示它能做到哪一步。",
+  "summary_en": "Choose a use case, turn a user difficulty into a measurable target, and demonstrate how far the prototype gets.",
+  "terms": [
+    {
+      "label": "临床场景",
+      "label_en": "Clinical use case",
+      "meaning": "先写下谁在什么场景遇到困难，例如记录、操作或观察耗时在哪一步。把需求缩到原型能展示的一次操作，便于判断方案是否切题。",
+      "meaning_en": "Describe who encounters a difficulty and at what step. Narrow the need to a single operation you can demonstrate with the prototype.",
+      "field": "excerpts.0",
+      "quote": "紧密围绕临床需求"
+    },
+    {
+      "label": "工程原型",
+      "label_en": "Engineering prototype",
+      "meaning": "如果做信号类作品，可以先用公开样例演示从输入到显示结果的完整过程，让队友知道哪一步仍需手工完成。",
+      "meaning_en": "For a signal-based entry, demonstrate the path from a public sample input to its displayed result and flag any manual steps.",
+      "field": "learning_path.1.stage",
+      "quote": "生理信号与工程原型"
+    },
+    {
+      "label": "对照基准",
+      "label_en": "Comparison baseline",
+      "meaning": "先确定一个与需求相符的指标，再用同一组样例比较原型和现有做法。保留表现较差的样例，说明方案适用的条件。",
+      "meaning_en": "Choose a measure that reflects the need and compare both methods on the same examples. Keep weak cases so you can explain the limits.",
+      "field": "learning_path.2.stage",
+      "quote": "指标与对照验证"
+    },
+    {
+      "label": "现场联调",
+      "label_en": "Live system test",
+      "meaning": "第十届通知把现场展示列入考察。把传感、处理、显示连起来做一次从开机开始的演练，记录可能打断演示的环节。",
+      "meaning_en": "The 10th-edition notice included a live demonstration. Rehearse the full chain from power-on to display and note where the handoff can fail.",
+      "field": "excerpts.1",
+      "quote": "实际制作、系统调试、现场展示"
+    }
+  ],
+  "excerpts": [
+    {
+      "kind": "official",
+      "title": "西安交通大学教务处 · 第十届全国大学生生物医学工程创新设计竞赛通知（2025）",
+      "url": "https://jwc.xjtu.edu.cn/info/1172/8851.htm",
+      "text": "紧密围绕临床需求"
+    },
+    {
+      "kind": "official",
+      "title": "西安交通大学教务处 · 第十届全国大学生生物医学工程创新设计竞赛通知（2025）",
+      "url": "https://jwc.xjtu.edu.cn/info/1172/8851.htm",
+      "text": "实际制作、系统调试、现场展示"
+    }
+  ]
+}

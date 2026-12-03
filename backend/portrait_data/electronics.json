@@ -1,0 +1,62 @@
+{
+  "summary": "先确认手边的设备能测出什么，再从单个模块做到整机联调，最后用实测数据说明设计能稳定工作到哪里。",
+  "terms": [
+    {
+      "label": "仪器条件",
+      "meaning": "列出能借用的仪器、可用时间和准备测的指标，先拿一个基本电路试测。若某项指标暂时测不了，提前安排设备或调整方案。",
+      "field": "learning_path.0.deliverable",
+      "quote": "提交可用设备清单、基本电路测量记录及误差分析。",
+      "label_en": "Lab equipment",
+      "meaning_en": "List available instruments, access times and target measurements. Try a basic circuit and arrange equipment or revise the design if a key value cannot be measured."
+    },
+    {
+      "label": "脱机测试",
+      "meaning": "2026 年山东赛区通知对带入测试现场的设备有限制，并提到芯片脱机工作。按自己赛题的要求，赛前试一次拔掉开发电脑、重新上电后独立运行。",
+      "label_en": "Standalone testing",
+      "meaning_en": "The 2026 Shandong notice limits equipment at testing and addresses standalone chip operation. Check your problem’s exceptions, then rehearse disconnecting the development computer and powering the device back on.",
+      "field": "excerpts.0",
+      "quote": "必须事先下载脱机工作"
+    },
+    {
+      "label": "模块测试",
+      "meaning": "把一个硬件模块单独接起来，保存原理图、元件清单和测试结果。接入整机后出了问题，可以先与这份独立测试对照。",
+      "field": "learning_path.1.deliverable",
+      "quote": "提交原理图、元件清单、代码与模块测试数据。",
+      "label_en": "Module testing",
+      "meaning_en": "Test a single module in isolation. Save its schematic, parts list and measurements as a reference when debugging the assembled device."
+    },
+    {
+      "label": "整机联调",
+      "meaning": "模块接到一起后重新测关键指标。改变输入或负载，记下哪个条件下开始偏离预期，优先检查模块之间的接口。",
+      "field": "learning_path.2.deliverable",
+      "quote": "提交联调记录，测量稳定性、误差与边界条件。",
+      "label_en": "System integration",
+      "meaning_en": "Measure key parameters again after combining modules. Change the input or load, note where the response drifts, and inspect the interfaces between modules."
+    },
+    {
+      "label": "实测指标",
+      "meaning": "在一次模拟演示中同时记录目标值、实测值和测试条件；演示失败时保留故障出现时的现象，方便复测。",
+      "field": "learning_path.3.deliverable",
+      "quote": "提交系统演示、指标表、设计报告与故障复盘。",
+      "label_en": "Measured performance",
+      "meaning_en": "During a mock demonstration, record target values, measured values and test conditions. Document any failure as it happens so you can reproduce it."
+    },
+    {
+      "label": "赛区差异",
+      "meaning": "安排训练时先核对自己所属赛区和专题。项目资料列出的山东赛区实施时间只能帮助理解该赛区的安排。",
+      "field": "timeline.0.detail",
+      "quote": "赛区示例：山东省赛实施时间；其他地区请核对本赛区通知。",
+      "label_en": "Regional rules",
+      "meaning_en": "Check your region and specialist event before planning training. The Shandong schedule in the catalog applies to that regional event."
+    }
+  ],
+  "summary_en": "Start with what your lab can measure, test each module, then measure the integrated device to find the limits of stable operation.",
+  "excerpts": [
+    {
+      "kind": "official",
+      "title": "山东赛区组委会《关于举办TI杯2026年山东省大学生电子设计竞赛的通知》",
+      "url": "https://www.dxsjs.sdu.edu.cn/info/1003/2073.htm",
+      "text": "必须事先下载脱机工作"
+    }
+  ]
+}

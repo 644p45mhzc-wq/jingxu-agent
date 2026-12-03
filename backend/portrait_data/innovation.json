@@ -1,0 +1,62 @@
+{
+  "summary": "先观察目标用户今天怎么解决问题，再让他们试用你的方案；两次观察之间的差别就是路演最值得讲的部分。",
+  "terms": [
+    {
+      "label": "替代方案",
+      "meaning": "访谈时请用户复述最近一次遇到问题的经历，记下当时用的办法、花的时间和最麻烦的一步。它能成为比较新方案的起点。",
+      "field": "learning_path.0.deliverable",
+      "quote": "整理真实访谈记录、痛点和现有替代方案，提出可验证假设。",
+      "label_en": "Existing alternatives",
+      "meaning_en": "Ask a target user to describe the last time they faced the problem. Record their workaround, the time it took and the hardest step as a benchmark."
+    },
+    {
+      "label": "创意组原型",
+      "meaning": "高教主赛道的本科生创意组提到产品原型或服务模式。选这个组别，可以先准备一段可演示的使用流程，或请目标用户走一遍你设计的服务。",
+      "label_en": "Prototype for the idea track",
+      "meaning_en": "The undergraduate idea group in the higher education track calls for a developed prototype or service model. Prepare a working demonstration or have a target user try the service from start to finish.",
+      "field": "excerpts.0",
+      "quote": "较为成型的产品原型或服务模式"
+    },
+    {
+      "label": "完整试用",
+      "meaning": "只做一条能从头走到尾的使用流程。让目标用户独立试用，记录他在哪一步停下来、需要谁帮忙，比统计做了几个功能更能指导迭代。",
+      "field": "learning_path.1.deliverable",
+      "quote": "提交一条完整使用流程和原型，记录目标用户试用反馈。",
+      "label_en": "End-to-end trial",
+      "meaning_en": "Build one complete workflow and let a user try it unaided. Record where they stop and when they need help to decide what to change next."
+    },
+    {
+      "label": "价值假设",
+      "meaning": "把路演里的核心主张拆成“已有测试记录”和“还要验证”。给每条待验证的主张写一个能在下次试用时观察到的结果。",
+      "field": "learning_path.2.deliverable",
+      "quote": "整理测试证据、成本估算、竞争分析；明确事实和假设。",
+      "label_en": "Value hypothesis",
+      "meaning_en": "Separate pitch claims backed by tests from those still open. For each open claim, specify an outcome you could observe in the next trial."
+    },
+    {
+      "label": "赛道匹配",
+      "meaning": "先选定赛道，把资格要求逐项同团队成员的情况核对，再按该赛道的材料清单组织成果。",
+      "field": "scope",
+      "quote": "覆盖不同赛道；先核对赛道和团队资格，再组织调研、原型、成果证据与路演材料。",
+      "label_en": "Track eligibility",
+      "meaning_en": "Choose the track, check its eligibility rules against the team roster, and then assemble the materials required for that track."
+    },
+    {
+      "label": "校内截止",
+      "meaning": "把学校收材料的时间单独记在团队日历里。若只看到全国系统窗口，就先向校内负责人确认还有多少准备时间。",
+      "field": "timeline.0.detail",
+      "quote": "全国报名系统窗口；校内可能提前截止。",
+      "label_en": "Campus deadline",
+      "meaning_en": "Put the university submission deadline on the team calendar. If you have only the national registration dates, ask the campus coordinator when materials are due."
+    }
+  ],
+  "summary_en": "Observe how a user handles a problem today, then watch them try your prototype. That comparison gives your pitch a concrete story.",
+  "excerpts": [
+    {
+      "kind": "official",
+      "title": "全国大学生创业服务网《高教主赛道参赛规则》本科生组·创意组",
+      "url": "https://cy.ncss.cn/gjsdrequirement",
+      "text": "较为成型的产品原型或服务模式"
+    }
+  ]
+}

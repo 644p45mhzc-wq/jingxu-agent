@@ -1,0 +1,62 @@
+{
+  "summary": "拿到一道真题，可以先用简单模型跑出一个能解释的结果，再决定是否值得加复杂度。",
+  "terms": [
+    {
+      "label": "基线模型",
+      "meaning": "先留下一份最简单方案的结果。换用更复杂的模型时，用同一份数据比较两版结果，写清改进发生在哪里。",
+      "field": "learning_path.2.deliverable",
+      "quote": "提交问题拆解、基线模型、检验结果与局限。",
+      "label_en": "Baseline model",
+      "meaning_en": "Keep the simplest solution as a benchmark. Run the next model on the same data and show exactly where the results improve."
+    },
+    {
+      "label": "结果复现",
+      "meaning": "2026 年论文规范要求支撑材料涵盖可运行源程序。打包后让队友从原始输入重跑一次，核对论文中的关键数值和图表。",
+      "label_en": "Reproduce the results",
+      "meaning_en": "The 2026 paper rules call for runnable source code in the supporting materials. Ask a teammate to rerun the packaged files from the input data and check the key figures in the paper.",
+      "field": "excerpts.0",
+      "quote": "建模所用到的所有可运行源程序"
+    },
+    {
+      "label": "假设边界",
+      "meaning": "把模型依赖的假设列出来，从中挑一条改动，例如调整一个参数，再观察结论是否改变。这能帮你说明模型适用于哪些情况。",
+      "field": "learning_path.1.deliverable",
+      "quote": "提交模型假设、代码和结果图，解释适用条件。",
+      "label_en": "Model assumptions",
+      "meaning_en": "List your assumptions and vary one parameter. Use the change in the result to explain when the model applies."
+    },
+    {
+      "label": "数据清洗记录",
+      "meaning": "从原始数据开始重跑 Notebook，核对删掉了哪些行、怎样处理缺失值。队友拿到同一份数据也应该能得到相同的图。",
+      "field": "learning_path.0.deliverable",
+      "quote": "提交可运行的 Notebook，说明缺失值与异常值处理。",
+      "label_en": "Data cleaning log",
+      "meaning_en": "Run the notebook from the raw data. Record which rows you dropped and how you treated missing values so a teammate can reproduce the figures."
+    },
+    {
+      "label": "论文证据",
+      "meaning": "挑报告里最重要的一句结论，指给队友看它由哪张结果图和哪次检验支持；解释不清的地方优先补实验或修改表述。",
+      "field": "learning_path.3.deliverable",
+      "quote": "提交摘要、假设、方法、检验及参考文献，列出三项改进。",
+      "label_en": "Evidence in the paper",
+      "meaning_en": "Ask a teammate to trace your main claim to a figure and a test. Add a check or revise the wording wherever that link is unclear."
+    },
+    {
+      "label": "AI 使用留痕",
+      "meaning": "如果用过 AI，边做边记录它参与了哪一步、你怎样核查输出；提交前再对照当届适用的使用规定。",
+      "field": "resources.5.note",
+      "quote": "核对适用版本，记录 AI 使用与人工核验。",
+      "label_en": "AI use log",
+      "meaning_en": "If you use AI, record the step it contributed to and how you checked its output. Compare the log with the rules for your edition before submitting."
+    }
+  ],
+  "summary_en": "Try a simple model on a past problem and explain the result before investing in a more complex approach.",
+  "excerpts": [
+    {
+      "kind": "official",
+      "title": "全国大学生数学建模竞赛论文格式规范（2026年修订稿），第十一条",
+      "url": "https://www.mcm.edu.cn/html_cn/node/4cd596519c9eb9fbd866398f6df0caa3.html",
+      "text": "建模所用到的所有可运行源程序"
+    }
+  ]
+}

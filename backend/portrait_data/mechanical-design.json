@@ -1,0 +1,46 @@
+{
+  "summary": "机械常规赛把设计落到能动作的实体上，选题时就要估算加工、装配和反复调试需要多少时间。",
+  "summary_en": "The regular event calls for a working physical mechanism. Budget time for fabrication, assembly and repeated trials when you choose the idea.",
+  "terms": [
+    {
+      "label": "实物样机",
+      "label_en": "Physical prototype",
+      "meaning": "第十二届常规赛的提交清单包含实物样机，也接受放缩样机。先确定要演示的核心动作，再判断学校的加工条件能支持多大尺寸。",
+      "meaning_en": "The 12th regular event accepted full-size or scaled physical prototypes. Choose the motion you need to show and size it for the workshop you can access.",
+      "field": "excerpts.0",
+      "quote": "作品的实物样机或放缩的实物样机"
+    },
+    {
+      "label": "运动干涉",
+      "label_en": "Motion clearance",
+      "meaning": "在 CAD 模型里跑一遍完整行程，记下运动件最接近的位置。在下料前核对这些间隙，能提前发现装起来才会卡住的部件。",
+      "meaning_en": "Cycle the CAD model through its full travel and note the tightest clearances. Check those dimensions before fabricating parts.",
+      "field": "learning_path.1.stage",
+      "quote": "CAD建模与设计计算"
+    },
+    {
+      "label": "连续运行",
+      "label_en": "Repeated cycles",
+      "meaning": "样机第一次跑通后再连续运行，记下松动、卡滞出现的条件。改过零件后用同一动作复测，才方便说明改进效果。",
+      "meaning_en": "After the first successful cycle, run the mechanism repeatedly and record when it loosens or jams. Repeat the same trial after a revision.",
+      "field": "learning_path.2.stage",
+      "quote": "样机制作与可靠性测试"
+    },
+    {
+      "label": "图纸对实物",
+      "label_en": "As-built drawings",
+      "meaning": "答辩前按最终样机更新装配图，把返工过的部位单独标出。介绍设计时，可以拿一个改动解释图纸尺寸为何这样选。",
+      "meaning_en": "Update the assembly drawing to match the final machine. Use one reworked part to explain a dimension choice during the presentation.",
+      "field": "learning_path.3.stage",
+      "quote": "图纸与答辩演示"
+    }
+  ],
+  "excerpts": [
+    {
+      "kind": "official",
+      "title": "天津工业大学 · 第十二届全国大学生机械创新设计大赛参赛通知（2026）",
+      "url": "https://jwc.tiangong.edu.cn/2026/0316/c1328a113150/page.htm",
+      "text": "作品的实物样机或放缩的实物样机"
+    }
+  ]
+}

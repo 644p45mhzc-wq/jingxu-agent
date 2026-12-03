@@ -1,4 +1,4 @@
-const interfaceEnglish = {"竞序 · 发现大学生竞赛":"Jingxu · Discover student competitions","人文社科":"Humanities & social sciences","理学":"Science","医学":"Medicine","工学":"Engineering","目录":"Directory","收起目录":"Close directory","清除筛选":"Clear filters","先填写画像 →":"Complete profile →","先完成画像，再开始备赛":"Complete your profile to get started","填写专业、年级和能力后，才能生成适合你的计划。":"Add your major, year of study and skills before creating a plan.","去填写画像 →":"Complete profile →","更多匹配赛事": "More matching competitions", "备赛建议": "Preparation tips", "本周任务清单": "Weekly task list", "记录详情": "Entry details", "点击日期，查看当周训练与当天记录。": "Select a date to see weekly training and daily logs.", "选好竞赛和日期，记下今天的投入与成果。": "Choose a competition and date to log your time and progress.","按比赛截止日重排未完成任务": "Reschedule unfinished tasks by the competition deadline", "请按本届比赛通知填写截止日。先预览排期，确认后再应用。": "Enter the deadline from this edition’s official notice. Preview the schedule before applying it.", "排期开始日期": "Schedule from", "比赛截止日": "Competition deadline", "同时更新一项任务（选填）": "Also update a task (optional)", "查看逐周安排": "View the weekly schedule", "查看完整交付要求": "View full deliverable requirements","验收与调整": "Review and adjust", "选择训练周": "Select a training week", "先生成备赛计划": "Generate a plan first", "查看本周验收要求": "View weekly criteria", "从每日记录或文件导入": "Import a daily log or file", "查看逐项评价": "View detailed feedback", "是否应用本周反馈？": "Apply this feedback?", "确认本周已完成": "Confirm week complete", "采用本周改进建议": "Use this improvement", "维持原计划": "Keep current plan", "根据验收结果调整后续计划": "Revise upcoming tasks using this review", "已保存验收结果，继续按原计划训练。": "Review saved. Continue with your current plan.",
+const interfaceEnglish = {"复旦赛事知识库":"Fudan Competition Knowledge Base","看同学分享的资料与踩坑经验 →":"Browse student resources and lessons learned →","赛事资料":"Competition resources","赛程与报名参考":"Schedule and registration","往年报名参考":"Historical registration window","查看依据 ↗":"Source ↗","选手访谈":"Contestant interview","赛事文件":"Competition document","← 赛事信息":"← Competition information","查看全部备赛资料 →":"All preparation resources →","赛事画像":"Competition portrait","查看赛事画像 →":"View competition portrait →","清除搜索":"Clear search","没有匹配的赛事，试试其他关键词。":"No competitions match. Try another keyword.","竞序 · 发现大学生竞赛":"Jingxu · Discover student competitions","人文社科":"Humanities & social sciences","理学":"Science","医学":"Medicine","工学":"Engineering","目录":"Directory","收起目录":"Close directory","清除筛选":"Clear filters","先填写画像 →":"Complete profile →","先完成画像，再开始备赛":"Complete your profile to get started","填写专业、年级和能力后，才能生成适合你的计划。":"Add your major, year of study and skills before creating a plan.","去填写画像 →":"Complete profile →","更多匹配赛事": "More matching competitions", "备赛建议": "Preparation tips", "本周任务清单": "Weekly task list", "记录详情": "Entry details", "点击日期，查看当周训练与当天记录。": "Select a date to see weekly training and daily logs.", "选好竞赛和日期，记下今天的投入与成果。": "Choose a competition and date to log your time and progress.","按比赛截止日重排未完成任务": "Reschedule unfinished tasks by the competition deadline", "请按本届比赛通知填写截止日。先预览排期，确认后再应用。": "Enter the deadline from this edition’s official notice. Preview the schedule before applying it.", "排期开始日期": "Schedule from", "比赛截止日": "Competition deadline", "同时更新一项任务（选填）": "Also update a task (optional)", "查看逐周安排": "View the weekly schedule", "查看完整交付要求": "View full deliverable requirements","验收与调整": "Review and adjust", "选择训练周": "Select a training week", "先生成备赛计划": "Generate a plan first", "查看本周验收要求": "View weekly criteria", "从每日记录或文件导入": "Import a daily log or file", "查看逐项评价": "View detailed feedback", "是否应用本周反馈？": "Apply this feedback?", "确认本周已完成": "Confirm week complete", "采用本周改进建议": "Use this improvement", "维持原计划": "Keep current plan", "根据验收结果调整后续计划": "Revise upcoming tasks using this review", "已保存验收结果，继续按原计划训练。": "Review saved. Continue with your current plan.",
   "计划不合适？": "Plan not working?",
   "修改我的计划": "Revise my plan",
   "你觉得哪里不合适？": "What would you like to change?",
@@ -50,9 +50,32 @@ const interfaceEnglish = {"竞序 · 发现大学生竞赛":"Jingxu · Discover 
   "竞序 · 热门竞赛时间轴": "Jingxu · Competition timeline",
   "竞序 · 大学生备赛助手": "Jingxu · Student competition planner",
   "发现适合你的竞赛": "Find your next competition",
+  "我的备赛": "My preparation",
+  "我的成长": "My growth",
+  "赛事知识库": "Competition Knowledge Base",
+  "查看赛事知识库": "View the competition knowledge base",
   "浏览赛事、查看推荐，选择想参加的比赛。": "Browse competitions and recommendations to decide what to enter.",
   "发现赛事视图": "Competition views",
   "全部赛事": "All competitions",
+  "赛事分类": "Competition categories",
+  "按学科看": "By discipline",
+  "按难度看": "By difficulty",
+  "按持续时间看": "By duration",
+  "按参赛人数看": "By team size",
+  "返回全部赛事": "Back to all competitions",
+  "该分类下的赛事": "Competitions in this category",
+  "暂时没有可展示的赛事。": "No competitions to show yet.",
+  "每一档按完成参赛任务所需的知识与技能划分。": "Levels reflect the knowledge and skills needed to complete an entry.",
+  "按赛事涉及的学科归类，跨学科赛事会出现在多个分组。": "Competitions are grouped by discipline. Interdisciplinary events appear in more than one group.",
+  "时长参考代表赛项的一轮比赛或作品周期。": "Duration covers one round or the time to complete an entry for a representative event.",
+  "按允许的学生人数归类，同一赛事可以出现在多个分组。": "Competitions are grouped by the number of students allowed per entry. Some appear in more than one group.",
+  "学科": "Discipline",
+  "难度": "Difficulty",
+  "持续时间": "Duration",
+  "参赛人数": "Team size",
+  "不限": "Any",
+  "难度按完成参赛任务所需的基础估计。时长参考代表赛项的单轮比赛或作品周期，人数仅计参赛学生。": "Difficulty reflects the skills needed to compete. Duration covers one round or the time to complete an entry in a representative track. Team size counts students only.",
+  "没有符合条件的赛事，试试减少筛选条件。": "No competitions match your filters. Try removing a filter.",
   "参考时间轴": "Timeline",
   "适合我的": "For you",
   "收藏": "Favorites",
@@ -284,16 +307,21 @@ Object.assign(interfaceEnglish, window.JingxuEnglishExtra || {});
 
   function translated(text) {
     if (Object.hasOwn(interfaceEnglish, text)) return interfaceEnglish[text];
+    const classification = window.ContestClassifications?.translate(text);
+    if (classification) return classification;
     const contestName = window.ContestTranslations?.translate(text);
     if (contestName) return contestName;
     const dynamic = window.JingxuEnglishPatterns?.(text);
     if (dynamic !== undefined) return dynamic;
-    // Detail-page document titles are composed after the contest API loads.
+    // Section and competition titles share the site-name suffix.
     if (text.endsWith(' · 竞序')) {
-      const name = window.ContestTranslations?.translate(text.slice(0, -5));
+      const label = text.slice(0, -5);
+      const name = interfaceEnglish[label] || window.ContestTranslations?.translate(label);
       if (name) return `${name} · Jingxu`;
     }
     if (/^\d+ \/ \d+ 项赛事$/.test(text)) return text.replace('项赛事', 'competitions');
+    const count = /^(\d+) 项赛事$/.exec(text);
+    if (count) return `${count[1]} ${count[1] === '1' ? 'competition' : 'competitions'}`;
     const field = /^(全部方向|跨专业赛事|([文理医工])类相关赛事) · 可随时切换；相关方向不等于参赛资格。$/.exec(text);
     if (field) return (interfaceEnglish[field[2]] || (field[1] === '全部方向' ? 'All disciplines' : 'Interdisciplinary')) + ' · Check official eligibility requirements.';
     return text;

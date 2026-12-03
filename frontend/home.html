@@ -5,10 +5,11 @@
   <script defer src="/static/english-catalog.js?v=20261201-en-v3"></script>
   <script defer src="/static/contest-translations.js?v=20261201-en-v3"></script>
   <script defer src="/static/english-extra.js?v=20261201-en-v3"></script>
-  <script defer src="/static/language.js?v=20261201-directory"></script><title>竞序 · 发现大学生竞赛</title>
+  <script defer src="/static/contest-classifications.js?v=20261203-browse"></script>
+  <script defer src="/static/language.js?v=20261203-main-nav"></script><title>发现适合你的竞赛 · 竞序</title>
   <meta name="description" content="发现大学生竞赛、查看往年参考时间轴，填写画像并制定备赛计划。">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/style.css?v=20261126-deadline-1">
+  <link rel="stylesheet" href="/static/style.css?v=20261203-site-directory">
   <link rel="stylesheet" href="/static/calendar.css?v=20261030-ux-1">
   <script src="/static/profile-store.js" defer></script>
   <script src="/static/workspace-data.js?v=20261030-ux-1" defer></script>
@@ -16,17 +17,41 @@
   <script src="/static/growth-memory.js?v=20261201-en-v3" defer></script>
   <script src="/static/timeline.js" defer></script>
   <script src="/static/disciplines.js?v=20261030-ux-1" defer></script>
-  <script src="/static/contest-library.js?v=20261201-en-v3" defer></script>
-  <script src="/static/app-navigation.js?v=20261201-directory" defer></script>
-  <script src="/static/home.js?v=20261201-en-v3" defer></script>
-<link rel="stylesheet" href="/static/site-layout.css?v=20261201-en-v3">
+  <script src="/static/contest-library.js?v=20261203-browsing" defer></script>
+  <script src="/static/category-browser.js?v=20261203-browsing" defer></script>
+  <script src="/static/app-navigation.js?v=20261203-site-directory" defer></script>
+  <script src="/static/home.js?v=20261203-browsing" defer></script>
+<link rel="stylesheet" href="/static/site-layout.css?v=20261203-site-directory">
 </head>
 <body class="home-page">
   <aside class="sidebar" id="app-sidebar"><button type="button" id="language-switch" lang="en" aria-label="Switch to English">English</button></aside>
   <main>
-    <header class="page-banner"><div><h1 id="page-title">发现适合你的竞赛</h1><p id="page-description">浏览赛事、查看推荐，选择想参加的比赛。</p></div></header>
-<nav id="discovery-tabs" class="workspace-tabs" aria-label="发现赛事视图"><a href="#all-contests" data-discovery-tab="all-contests">全部赛事</a><a href="#annual-timeline" data-discovery-tab="annual-timeline">参考时间轴</a><a href="#recommendations" data-discovery-tab="recommendations">适合我的</a><a href="#my-contests" data-discovery-tab="my-contests">收藏</a></nav><section class="panel" id="discovery-filters">      <div class="discipline-filters" role="group" aria-label="筛选专业方向"><button type="button" data-discipline="全部" aria-pressed="false">全部</button><button type="button" data-discipline="文" aria-pressed="false">人文社科</button><button type="button" data-discipline="理" aria-pressed="false">理学</button><button type="button" data-discipline="医" aria-pressed="false">医学</button><button type="button" data-discipline="工" aria-pressed="false">工学</button><button type="button" data-discipline="跨专业" aria-pressed="false">跨专业</button></div><label class="favorites-toggle"><input type="checkbox" id="favorite-only"> 只看收藏</label><p id="discipline-note" class="quiet"></p></section>
-    <section class="panel" id="all-contests"><div class="section-heading"><h2>全部赛事</h2><span id="contest-count" class="quiet"></span></div><label for="contest-search">搜索赛事、方向或关键词</label><div class="contest-search-row"><input id="contest-search" type="search" maxlength="100" placeholder="例如：挑战杯、机械、编程"><button id="clear-contest-filters" type="button" class="text-button" hidden>清除筛选</button></div><div id="all-contest-list" class="recommend-grid"></div><details class="fold-card" id="contest-overflow" hidden><summary>更多匹配赛事</summary><div class="recommend-grid" id="more-contest-list"></div></details></section>
+    <header class="page-banner discovery-banner"><div><h1 id="page-title">发现适合你的竞赛</h1><p id="page-description">浏览赛事、查看推荐，选择想参加的比赛。</p></div><a id="discovery-knowledge-link" href="/knowledge">查看赛事知识库 <span aria-hidden="true">→</span></a></header>
+<nav id="discovery-tabs" class="workspace-tabs" aria-label="发现赛事视图"><a href="#all-contests" data-discovery-tab="all-contests">全部赛事</a><a href="#annual-timeline" data-discovery-tab="annual-timeline">参考时间轴</a><a href="#recommendations" data-discovery-tab="recommendations">适合我的</a><a href="#my-contests" data-discovery-tab="my-contests">收藏</a></nav>
+    <section class="panel" id="category-directory" aria-labelledby="category-directory-title">
+      <h2 id="category-directory-title">赛事分类</h2>
+      <nav class="category-doors" aria-labelledby="category-directory-title">
+          <a href="#by-discipline"><span>按学科看</span><i aria-hidden="true">↗</i></a>
+          <a href="#by-difficulty"><span>按难度看</span><i aria-hidden="true">↗</i></a>
+          <a href="#by-duration"><span>按持续时间看</span><i aria-hidden="true">↗</i></a>
+          <a href="#by-team"><span>按参赛人数看</span><i aria-hidden="true">↗</i></a>
+      </nav>
+    </section>
+    <section id="category-browser" aria-labelledby="page-title" hidden>
+      <a class="category-back" href="#all-contests"><span aria-hidden="true">←</span> <span>返回全部赛事</span></a>
+      <nav class="category-switcher" aria-label="赛事分类">
+          <a href="#by-discipline">按学科看</a>
+          <a href="#by-difficulty">按难度看</a>
+          <a href="#by-duration">按持续时间看</a>
+          <a href="#by-team">按参赛人数看</a>
+      </nav>
+      <div id="category-groups"><p class="quiet" role="status">正在加载竞赛信息…</p></div>
+    </section>
+    <section class="panel" id="discovery-filters" hidden>
+      <span class="filter-label" id="discipline-label">学科</span>
+      <div class="discipline-filters" role="group" aria-labelledby="discipline-label"><button type="button" data-discipline="全部" aria-pressed="false">全部</button><button type="button" data-discipline="文" aria-pressed="false">人文社科</button><button type="button" data-discipline="理" aria-pressed="false">理学</button><button type="button" data-discipline="医" aria-pressed="false">医学</button><button type="button" data-discipline="工" aria-pressed="false">工学</button><button type="button" data-discipline="跨专业" aria-pressed="false">跨专业</button></div>
+      <label class="favorites-toggle"><input type="checkbox" id="favorite-only"> 只看收藏</label><p id="discipline-note" class="quiet"></p></section>
+    <section class="panel" id="all-contests"><div class="section-heading"><h2>全部赛事</h2><span id="contest-count" class="quiet" role="status"></span></div><label for="contest-search">搜索赛事、方向或关键词</label><div class="contest-search-row"><input id="contest-search" type="search" maxlength="100" placeholder="例如：挑战杯、机械、编程"><button id="clear-contest-filters" type="button" class="text-button" hidden>清除搜索</button></div><div id="all-contest-list" class="recommend-grid"></div><details class="fold-card" id="contest-overflow" hidden><summary>更多匹配赛事</summary><div class="recommend-grid" id="more-contest-list"></div></details></section>
     <section class="panel simple-calendar" id="annual-timeline" aria-labelledby="calendar-title">
       <div class="section-heading"><div><h2 id="calendar-title">竞赛时间轴</h2></div><span id="date-range" class="quiet"></span></div>
       <p class="quiet">按往年报名、校赛或提交月份参考，非当届截止日期</p>

@@ -1,0 +1,62 @@
+{
+  "summary": "把“谁会用”推进到“谁会付钱、每做一单花多少”，创业计划书里的判断就有了可以回查的依据。",
+  "terms": [
+    {
+      "label": "从买家估市场",
+      "meaning": "复旦管院校友朱思颖在星载芯片项目答辩时被问到谁会用这款芯片。她回查同类公司的客户。你的项目若也缺少市场报告，可以先列出同类产品的实际买家，再说明哪些客户有理由转用你的产品。",
+      "label_en": "Start with the buyer",
+      "meaning_en": "When asked who would use her team’s satellite chip, Fudan alumna Zhu Siying traced the customers of comparable chipmakers. If market reports are scarce, identify actual buyers of comparable products and explain who has a reason to switch.",
+      "field": "excerpts.0",
+      "quote": "找出海外做这类芯片的公司客户是谁？"
+    },
+    {
+      "label": "客户与竞品",
+      "meaning": "选定一类目标客户，问他们现在买什么或怎样解决问题，再挑一个真实替代方案对照价格、使用场景和购买理由。",
+      "field": "learning_path.0.deliverable",
+      "quote": "提交访谈记录、目标客户画像与竞品对照。",
+      "label_en": "Customers and competitors",
+      "meaning_en": "Choose a customer group and ask how they solve the problem now. Compare your proposal with one actual alternative on price, use case and reason to buy."
+    },
+    {
+      "label": "交付流程",
+      "meaning": "用一次小范围试用走完从接触客户到交付产品或服务的过程，记下交付遇到的阻碍，再据此修改商业模式画布。",
+      "field": "learning_path.1.deliverable",
+      "quote": "提交原型或服务流程、商业模式画布及验证记录。",
+      "label_en": "Service delivery",
+      "meaning_en": "Use a pilot to follow one order from first contact to delivery. Record any obstacles and revise the business model to account for them."
+    },
+    {
+      "label": "收支假设",
+      "meaning": "给收支表的每个关键数字注明依据。实收款项附上记录，预期收入写出单价和预计数量，便于答辩时重算。",
+      "field": "learning_path.2.deliverable",
+      "quote": "制作标明假设的收支表，区分真实运营数据与预测。",
+      "label_en": "Financial assumptions",
+      "meaning_en": "Label the source of each key figure. Keep records for actual receipts, and state unit price and volume for forecast revenue so you can recompute it during questions."
+    },
+    {
+      "label": "实践证据",
+      "meaning": "按计划书的关键判断编一份证据目录，把客户访谈、交付记录或成本明细放到相应条目下，答辩时可直接翻到。",
+      "field": "learning_path.3.deliverable",
+      "quote": "提交计划书、路演稿、实践证据目录及修改记录。",
+      "label_en": "Evidence from practice",
+      "meaning_en": "Index interviews, delivery records and cost breakdowns against claims in the plan. Use that index to locate the right evidence during the pitch."
+    },
+    {
+      "label": "通知发布日期",
+      "meaning": "看到官网更新时先看它公布的是哪种节点。若只有发文日期，就单独向学校核对报名和提交时间。",
+      "field": "timeline.0.detail",
+      "quote": "官方动态中的通知发布日期，不是报名开始或截止日期。",
+      "label_en": "Notice date",
+      "meaning_en": "Check what a notice actually announces. If it only gives the publication date, ask the campus organizer for the registration and submission deadlines."
+    }
+  ],
+  "summary_en": "Take the question beyond who might use the product: who would pay, and what would one order cost to fulfil? Record the evidence behind both answers.",
+  "excerpts": [
+    {
+      "kind": "interview",
+      "title": "复旦大学管理学院《拿下“挑战杯”特等奖！听复旦管院参赛同学分享背后故事》",
+      "url": "https://www.fdsm.fudan.edu.cn/wechat/na-xia-tiao-zhan-bei-te-deng-jiang-ting-fu-dan-guan-yuan-can-sai-tong-xue-fen-xiang-bei-hou-gu-shi/page.htm",
+      "text": "找出海外做这类芯片的公司客户是谁？"
+    }
+  ]
+}

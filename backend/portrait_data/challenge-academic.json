@@ -1,0 +1,62 @@
+{
+  "summary": "把想研究的现象改写成一个能检验的问题，再用自己的调查、实验或作品说明答案成立到什么范围。",
+  "terms": [
+    {
+      "label": "研究空白",
+      "meaning": "读两项相关研究，记下它们研究了谁、用的是什么证据。由其中尚未回答的一点写出一个可用调查或实验检验的问题。",
+      "field": "learning_path.0.deliverable",
+      "quote": "提交文献矩阵、研究空白和可检验的问题，注明来源。",
+      "label_en": "Research gap",
+      "meaning_en": "Compare the populations and evidence in two related studies. Choose an unanswered question that your own survey or experiment could test."
+    },
+    {
+      "label": "实物参展",
+      "meaning": "第十七届章程要求科技发明制作类作品携实物或模型参展。准备这类作品时，提前试一次搬运、安装和现场演示，再核对当届展位要求。",
+      "label_en": "Exhibit the prototype",
+      "meaning_en": "The 17th edition required a physical exhibit or model for invention entries. Practice transporting, setting up and demonstrating yours, then check the exhibition rules for the current edition.",
+      "field": "excerpts.0",
+      "quote": "科技发明制作类作品须有实物或模型参展。"
+    },
+    {
+      "label": "样本与对照",
+      "meaning": "动手收集数据前，写下比较哪两组、两组条件有何差别、样本从哪里来。拿不到关键样本时，应先缩小研究问题。",
+      "field": "learning_path.1.deliverable",
+      "quote": "说明样本、变量、对照方法与数据获取方式，评估可行性。",
+      "label_en": "Sample and control",
+      "meaning_en": "Before collecting data, specify the groups, what differs between them and how you will recruit the sample. Narrow the question if the key sample is out of reach."
+    },
+    {
+      "label": "原始记录",
+      "meaning": "先做一次小规模调查或实验，把原始记录、分析过程和结果放在一起。答辩时才说得清某个结论由哪一组观察得出。",
+      "field": "learning_path.2.deliverable",
+      "quote": "提交原始记录、结果分析与局限，不编造调查和实验数据。",
+      "label_en": "Original records",
+      "meaning_en": "Pilot the experiment or survey and retain the raw observations alongside the analysis. Be ready to trace each conclusion back to the observations that support it."
+    },
+    {
+      "label": "创新点举证",
+      "meaning": "每提出一个创新点，就在旁边配上能展示差别的图、对照结果或原型演示；让模拟答辩的同学追问证据最薄弱的一项。",
+      "field": "learning_path.3.deliverable",
+      "quote": "提交完整报告、创新点证据、演示及模拟答辩记录。",
+      "label_en": "Evidence of novelty",
+      "meaning_en": "Pair each claim of novelty with a figure, comparison or prototype demonstration. Ask a teammate to challenge the claim with the weakest evidence."
+    },
+    {
+      "label": "主体赛届次",
+      "meaning": "看到“挑战杯”通知时先核对比赛全称、届次和赛别，再安排提交。学术科技作品主体赛与专项赛有各自的日程。",
+      "field": "pending",
+      "quote": "主体赛与创业计划赛交叉轮流举办。本站未收录下一届主体赛日期；2026 年专项赛不等同于主体赛。",
+      "label_en": "Main-event edition",
+      "meaning_en": "Check the full competition name, edition and event type before scheduling a submission. The academic main event and special contests follow their own calendars."
+    }
+  ],
+  "summary_en": "Turn an observed phenomenon into a testable question. Use your own survey, experiment or prototype to show how far the answer holds.",
+  "excerpts": [
+    {
+      "kind": "official",
+      "title": "第十七届“挑战杯”全国大学生课外学术科技作品竞赛章程（试行），第二十四条（华东师大收录）",
+      "url": "https://dx.ecnu.edu.cn/_upload/article/files/ca/fe/64e3ee5e47959877dc528e71b52a/c40edf0f-ed1f-4ce1-8a56-b51799143d1f.pdf#page=5",
+      "text": "科技发明制作类作品须有实物或模型参展。"
+    }
+  ]
+}

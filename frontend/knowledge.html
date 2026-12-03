@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>赛事知识库 · 竞序</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css?v=20261203-site-directory">
+  <link rel="stylesheet" href="/static/site-layout.css?v=20261203-site-directory">
+  <link rel="stylesheet" href="/static/knowledge.css?v=20261203-sections">
+  <script defer src="/static/english-catalog.js"></script>
+  <script defer src="/static/contest-translations.js"></script>
+  <script defer src="/static/english-extra.js"></script>
+  <script defer src="/static/language.js?v=20261203-main-nav"></script>
+  <script defer src="/static/contest-library.js"></script>
+  <script defer src="/static/app-navigation.js?v=20261203-site-directory"></script>
+  <script defer src="/static/knowledge-client.js?v=20261203-sections"></script>
+  <script defer src="/static/knowledge.js?v=20261203-main-nav"></script>
+</head>
+<body class="home-page kb-page">
+  <aside class="sidebar" id="app-sidebar"><button type="button" id="language-switch" lang="en" aria-label="Switch to English">English</button></aside>
+  <main class="kb-main" data-no-translate>
+    <div class="kb-intro">
+      <div><h1 data-en="Competition Knowledge Base">赛事知识库</h1>
+        <p data-en="Explore resources and first-hand competition experience shared by Fudan students.">按比赛找资料，看看复旦同学分享的参赛经验和踩坑故事。</p></div>
+      <button type="button" class="kb-primary" id="kb-share" aria-controls="kb-composer" aria-expanded="false" data-en="Share a contribution">写一条分享</button>
+    </div>
+
+    <section class="kb-compose" id="kb-composer" hidden aria-labelledby="kb-compose-heading">
+      <div class="kb-row"><h2 id="kb-compose-heading" data-en="Your contribution">写一条分享</h2>
+        <button class="kb-text" type="button" id="kb-close" data-en="Back to library">返回浏览</button></div>
+      <form id="kb-share-form">
+        <fieldset id="kb-draft-fields">
+          <div class="kb-form-classification">
+            <label><span data-en="Competition">所属赛事</span><select id="kb-share-contest" required></select></label>
+            <label><span data-en="Section">内容分区</span><select id="kb-share-kind">
+              <option value="resource" data-en="Resources">资料区</option><option value="pitfall" data-en="Pitfalls">踩坑区</option></select></label>
+            <label><span data-en="Topic">分享主题</span><select id="kb-share-topic">
+              <option value="experience" data-en="Competition experience">比赛经验</option>
+              <option value="story" data-en="Pitfall stories">踩坑小故事</option>
+              <option value="other" data-en="Other">其他</option></select></label>
+          </div>
+          <label><span data-en="Title">标题</span><input id="kb-title" required maxlength="100"></label>
+          <label><span id="kb-body-label">资料说明</span><textarea id="kb-body" rows="5" required maxlength="5000"></textarea></label>
+          <div class="kb-pair">
+            <label><span data-en="Related link (optional)">相关链接（选填）</span><input id="kb-url" type="url" placeholder="https://" maxlength="2048"></label>
+            <label><span data-en="PDF (optional, up to 5 MiB)">PDF 附件（选填，最多 5 MiB）</span><input id="kb-file" type="file" accept="application/pdf,.pdf"></label>
+          </div>
+          <p class="kb-note" id="kb-draft-status" role="status"></p>
+        </fieldset>
+      </form>
+      <p class="kb-note" data-en="Anyone can read published contributions. Share materials you have permission to publish. You can withdraw your contribution in this browser while its site data is saved.">分享会公开展示，请发布你有权公开的内容。保留本站浏览器数据，就可以在这里撤回自己的分享。</p>
+      <div class="kb-submit-row"><button class="kb-primary" id="kb-publish" type="submit" form="kb-share-form" disabled data-en="Publish contribution">发布分享</button>
+        <span id="kb-publish-note"></span></div>
+    </section>
+    <p id="kb-action-status" role="status" class="kb-feedback"></p>
+
+    <section class="kb-library" id="kb-library" aria-labelledby="kb-peers-link">
+      <nav id="kb-scope" class="kb-scope" aria-label="分享区域">
+        <a id="kb-peers-link" href="/knowledge" aria-current="page" data-en="Classmates’ shares">同学分享</a>
+        <a id="kb-mine-link" href="/knowledge?view=mine" data-en="My shares">我的分享</a>
+      </nav>
+      <div id="kb-peer-tools">
+        <div class="kb-toolbar">
+          <nav id="kb-modes" class="kb-modes" aria-label="浏览方式">
+            <a href="/knowledge" data-mode="all" data-en="All">全部</a>
+            <a href="/knowledge?browse=contest" data-mode="contest" data-en="By competition">按比赛</a>
+            <a href="/knowledge?browse=content" data-mode="content" data-en="By content">按内容</a>
+          </nav>
+        </div>
+        <div id="kb-directory" class="kb-directory" hidden></div>
+        <div id="kb-selected-contest" class="kb-contest-summary" hidden>
+          <h2 id="kb-contest-name"></h2>
+          <div><a id="kb-contest-link" data-en="Competition information ↗">赛事信息 ↗</a>
+            <a href="/knowledge?browse=contest" data-en="Change competition">切换比赛</a></div>
+        </div>
+        <nav id="kb-areas" class="kb-areas" aria-label="内容分区" hidden>
+          <a data-area="resource" href="/knowledge?browse=content&amp;kind=resource">
+            <strong data-en="Resources">资料区</strong><span data-en="Materials, links and preparation notes">资料、链接与备赛笔记</span>
+          </a>
+          <a data-area="pitfall" href="/knowledge?browse=content&amp;kind=pitfall">
+            <strong data-en="Pitfalls">踩坑区</strong><span data-en="What went wrong and what helped">参赛时遇到的问题与解决办法</span>
+          </a>
+        </nav>
+        <nav id="kb-topic-filter" class="kb-topic-filter" aria-label="分享主题" hidden>
+          <a data-topic="" href="/knowledge?browse=content" data-en="All topics">全部主题</a>
+          <a data-topic="experience" href="/knowledge?browse=content&amp;topic=experience" data-en="Competition experience">比赛经验</a>
+          <a data-topic="story" href="/knowledge?browse=content&amp;topic=story" data-en="Pitfall stories">踩坑小故事</a>
+          <a data-topic="other" href="/knowledge?browse=content&amp;topic=other" data-en="Other">其他</a>
+        </nav>
+      </div>
+      <p id="kb-mine-note" class="kb-note" hidden data-en="Contributions published from this browser.">这里收录你在当前浏览器发布的分享。</p>
+      <p id="kb-feed-status" role="status" class="kb-feed-status">正在读取知识库…</p>
+      <div id="kb-feed"></div>
+      <button type="button" id="kb-more" class="kb-secondary" hidden data-en="Load more">加载更多</button>
+      <button type="button" id="kb-retry" class="kb-secondary" hidden data-en="Try again">重新加载</button>
+    </section>
+  </main>
+  <script src="/static/support.js?v=20261103-central" defer></script>
+</body>
+</html>

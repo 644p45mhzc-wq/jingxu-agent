@@ -1,0 +1,46 @@
+{
+  "summary": "从命题单里找出要说服的人，再决定用一句文案、一幅海报还是一次互动传达创意。",
+  "summary_en": "Identify whom the brief asks you to persuade before choosing copy, a poster or an interaction.",
+  "terms": [
+    {
+      "label": "命题拆解",
+      "label_en": "Reading the brief",
+      "meaning": "先在命题单上圈出品牌想解决的问题和指定内容，再用一句话写清作品要让谁产生什么想法。",
+      "meaning_en": "Mark the brand problem and required content in the brief. Then name the audience and the idea you want them to take away.",
+      "field": "excerpts.0",
+      "quote": "严格依照大广赛组委会统一发布的命题"
+    },
+    {
+      "label": "受众试读",
+      "label_en": "Audience test",
+      "meaning": "把草稿给目标受众看几秒钟，收起来后请对方说出记住的品牌与卖点。如果大家只记得画面，就回头调整信息层次。",
+      "meaning_en": "Show the draft briefly to someone in the audience. Ask which brand and benefit they remember, then adjust the hierarchy if only the image stuck.",
+      "field": "learning_path.0.stage",
+      "quote": "命题与受众调研"
+    },
+    {
+      "label": "创意小样",
+      "label_en": "Creative mock-up",
+      "meaning": "先用一张草图、几格分镜或一段文案做小样。团队能在低成本版本上判断创意是否说得通，再进入制作。",
+      "meaning_en": "Test the idea with a sketch, storyboard or short copy draft before putting time into final production.",
+      "field": "learning_path.1.stage",
+      "quote": "创意与视觉原型"
+    },
+    {
+      "label": "素材授权",
+      "label_en": "Asset permissions",
+      "meaning": "从第一版起列出字体、音乐和图片的来源，把使用许可与源文件放在一起。临交稿时才换素材，可能要重做排版或剪辑。",
+      "meaning_en": "Track the source and permission for fonts, music and images from the first draft. A last-minute replacement can force layout or editing changes.",
+      "field": "learning_path.3.stage",
+      "quote": "版权清单与作品提交"
+    }
+  ],
+  "excerpts": [
+    {
+      "kind": "official",
+      "title": "大广赛组委会 · 第 18 届参赛指南（2026 年修订）",
+      "url": "https://www.sun-ada.net/home/about_intrs.html",
+      "text": "严格依照大广赛组委会统一发布的命题"
+    }
+  ]
+}

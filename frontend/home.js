@@ -2,20 +2,40 @@ const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','
 const $ = s => document.querySelector(s);
 const form = $('#profile-form');
 let contests = [];
+let catalogLoaded = false;
 let discipline='全部';
 try { const saved=JSON.parse(localStorage.getItem('jingxu-discipline-v1')||'null'); const p=ProfileStore.load(); discipline=saved&&saved.major===p?.major?saved.filter:DisciplineFilters.infer(p); } catch { discipline=DisciplineFilters.infer(null); }
 if(!['全部','文','理','医','工','跨专业'].includes(discipline))discipline='全部';
+const categoryNames = {discipline: '学科', difficulty: '难度', duration: '持续时间', team: '参赛人数'};
+function contestCard(contest) {
+  const tags = ContestClassifications.tags(contest).map(({dimension, label}) =>
+    `<div><dt>${esc(categoryNames[dimension])}</dt><dd>${esc(label)}</dd></div>`
+  ).join('');
+  return `<article class="recommend-card"><h3>${esc(contest.name)}</h3>
+    <dl class="contest-category-tags">${tags}</dl>
+    <p>${esc(contest.fit_reason || contest.description || '')}</p>
+    <a href="/competitions/${encodeURIComponent(contest.id)}#contest-info">查看赛事画像 →</a>
+    ${window.ContestLibrary?.controls(contest.id) || ''}</article>`;
+}
+
 function filterControls(){document.querySelectorAll('[data-discipline]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.discipline===discipline));}); $('#discipline-note').textContent=`${discipline==='全部'?'全部方向':discipline==='跨专业'?'跨专业赛事':discipline+'类相关赛事'} · 可随时切换；相关方向不等于参赛资格。`;}
 document.querySelectorAll('[data-discipline]').forEach(b=>b.addEventListener('click',()=>{discipline=b.dataset.discipline;try{localStorage.setItem('jingxu-discipline-v1',JSON.stringify({filter:discipline,major:ProfileStore.load()?.major}));}catch{} render();}));
 
 function render() {
   filterControls();
   const query=$('#contest-search').value.trim().toLowerCase();
-  const visible=contests.filter(c=>DisciplineFilters.matches(c,discipline)&&(!$('#favorite-only').checked||window.ContestLibrary?.isFavorite(c.id))&&(!query||[c.name,c.short,...c.tags,...(c.disciplines||[]),window.ContestTranslations?.searchText(c.id)||''].join(' ').toLowerCase().includes(query)));
+  const visible = contests.filter(contest => {
+    if (!query) return true;
+    const terms = [contest.name, contest.short, ...(contest.tags || []), ...(contest.disciplines || []),
+      window.ContestTranslations?.searchText(contest.id) || ''];
+    for (const language of ['zh-CN', 'en']) {
+      terms.push(...ContestClassifications.tags(contest, language).map(tag => tag.label));
+    }
+    return terms.join(' ').toLowerCase().includes(query);
+  });
   $('#contest-count').textContent=`${visible.length} / ${contests.length} 项赛事`;
-  $('#clear-contest-filters').hidden=!(query || discipline!=='全部' || $('#favorite-only').checked);
-  const contestCard = c => `<article class="recommend-card"><h3>${esc(c.name)}</h3><p>${esc(c.fit_reason||c.description||'')}</p><a href="/competitions/${encodeURIComponent(c.id)}">查看赛事 →</a>${window.ContestLibrary?.controls(c.id)||''}</article>`;
-  $('#all-contest-list').innerHTML = visible.slice(0,6).map(contestCard).join('') || '<p class="quiet">没有匹配的赛事，试试其他关键词或切换“全部”。</p>';
+  $('#clear-contest-filters').hidden = !query;
+  $('#all-contest-list').innerHTML = visible.slice(0,6).map(contestCard).join('') || '<p class="quiet">没有匹配的赛事，试试其他关键词。</p>';
   $('#contest-overflow').hidden = visible.length <= 6;
   $('#more-contest-list').innerHTML = visible.slice(6).map(contestCard).join('');
 
@@ -23,7 +43,7 @@ function render() {
   const range = RegistrationTimeline.range(today);
   $('#date-range').textContent = `${range.start.replaceAll('-','.')} — ${range.end.replaceAll('-','.')}`;
   const entries = RegistrationTimeline.entries(contests.filter(c=>DisciplineFilters.matches(c,discipline) && (!$('#favorite-only').checked || window.ContestLibrary?.isFavorite(c.id))), today);
-  $('#registration-line').innerHTML = entries.map(({contest:c,date,year,label}) => `<li class="registration-stop"><time datetime="${date}" title="${esc(c.registration_reference.note)}">${year}年 · ${esc(label)}</time><a href="/competitions/${encodeURIComponent(c.id)}"><h3>${esc(c.name)}</h3></a><div class="direction-tags">${(c.disciplines||[]).map(d=>`<span>${esc(d)}</span>`).join('')}${(c.disciplines||[]).length>1?'<span>跨专业</span>':''}</div><p class="fit-reason">${esc(c.fit_reason||'')}</p>${window.ContestLibrary?.controls(c.id)||''}</li>`).join('');
+  $('#registration-line').innerHTML = entries.map(({contest:c,date,year,label}) => `<li class="registration-stop"><time datetime="${date}" title="${esc(c.registration_reference.note)}">${year}年 · ${esc(label)}</time><a href="/competitions/${encodeURIComponent(c.id)}#contest-info"><h3>${esc(c.name)}</h3></a><div class="direction-tags">${(c.disciplines||[]).map(d=>`<span>${esc(d)}</span>`).join('')}${(c.disciplines||[]).length>1?'<span>跨专业</span>':''}</div><p class="fit-reason">${esc(c.fit_reason||'')}</p>${window.ContestLibrary?.controls(c.id)||''}</li>`).join('');
   $('#calendar-state').textContent = entries.length ? '' : '当前方向未来 12 个月暂无参考节点，试试“全部”或“跨专业”。';
   $('#calendar-state').hidden = entries.length > 0;
 }
@@ -35,15 +55,29 @@ form.addEventListener('submit', e => {
   try { ProfileStore.save(p); $('#profile-status').textContent = '画像已保存，适配推荐已更新。'; discipline=DisciplineFilters.infer(p); try{localStorage.removeItem('jingxu-discipline-v1');}catch{} render(); renderRecommendations(); }
   catch(e) { $('#profile-status').textContent = '保存失败：请检查填写内容或浏览器存储权限。'; }
 });
+function showCategory() {
+  const view = window.CategoryBrowser.viewFor(location.hash);
+  if (view && catalogLoaded) {
+    window.CategoryBrowser.renderGroups($('#category-groups'), contests, view.dimension);
+  }
+}
+window.addEventListener('hashchange', showCategory);
+
 async function init() {
   try {
     const response = await fetch('/api/contests'); if(!response.ok) throw new Error();
     contests = (await response.json()).contests;
     window.ContestTranslations?.registerCatalog(contests);
     window.ContestLibrary?.setCatalog(contests);
+    catalogLoaded = true;
+    showCategory();
     render();
     renderRecommendations();
-  } catch { $('#calendar-state').textContent = '无法加载竞赛信息，请稍后刷新。'; }
+  } catch {
+    const message = '无法加载竞赛信息，请稍后刷新。';
+    $('#calendar-state').textContent = message;
+    $('#category-groups').textContent = message;
+  }
 }
 
 const recommendationRules = {
@@ -70,7 +104,7 @@ function renderRecommendations() {
   const selected=ranked.filter(r=>r.score>0).slice(0,5);
   $('#recommend-note').textContent=`${profile.grade} · ${profile.major}：${selected.length?'以下方向与你的画像有相关基础。':'暂未匹配到明确方向，以下竞赛可作为探索起点。'}`;
   const stage=['大一','大二'].includes(profile.grade)?'建议先完成一个基础训练项目，再逐步挑战正式作品。':'建议结合已有课程或项目成果，明确作品与答辩准备。';
-  root.innerHTML=(selected.length?selected:ranked.slice(0,3)).map(({c,rule,matched,score},i)=>`<article class="recommend-card"><span class="tag">${score?`相关方向 ${i+1}`:'探索方向'} · ${esc(rule.focus)}</span><h3>${esc(c.name)}</h3><p>${score?`画像中的「${esc(matched.slice(0,3).join('、'))}」与该竞赛方向相关。`:'可从体验基础任务开始，判断自己是否感兴趣。'}</p><details class="fold-card"><summary>备赛建议</summary><p>${esc(rule.gap)} ${esc(stage)}</p></details><a href="/competitions/${encodeURIComponent(c.id)}">查看资料与训练计划 ↗</a>${window.ContestLibrary?.controls(c.id)||''}</article>`).join('');
+  root.innerHTML=(selected.length?selected:ranked.slice(0,3)).map(({c,rule,matched,score},i)=>`<article class="recommend-card"><span class="tag">${score?`相关方向 ${i+1}`:'探索方向'} · ${esc(rule.focus)}</span><h3>${esc(c.name)}</h3><p>${score?`画像中的「${esc(matched.slice(0,3).join('、'))}」与该竞赛方向相关。`:'可从体验基础任务开始，判断自己是否感兴趣。'}</p><details class="fold-card"><summary>备赛建议</summary><p>${esc(rule.gap)} ${esc(stage)}</p></details><a href="/competitions/${encodeURIComponent(c.id)}#contest-info">查看赛事画像 →</a>${window.ContestLibrary?.controls(c.id)||''}</article>`).join('');
 }
 window.addEventListener('storage', e=>{if(e.key==='jingxu-profile-v1'){discipline=DisciplineFilters.infer(ProfileStore.load());render();renderRecommendations();}});
 
@@ -83,4 +117,8 @@ window.addEventListener('contest-library-change',render);
 
 $('#contest-search').addEventListener('input',render);
 
-$('#clear-contest-filters').addEventListener('click',()=>{discipline='全部';$('#favorite-only').checked=false;$('#contest-search').value='';try{localStorage.removeItem('jingxu-discipline-v1');}catch{}render();$('#contest-search').focus();});
+$('#clear-contest-filters').addEventListener('click', () => {
+  $('#contest-search').value = '';
+  render();
+  $('#contest-search').focus();
+});

@@ -1,0 +1,46 @@
+{
+  "summary": "科学探究类看重研究是怎样做出来的，实验记录和阶段材料要随着项目推进一起积累。",
+  "summary_en": "The scientific inquiry track rewards the research process. Build up experimental records and staged submissions as the project unfolds.",
+  "terms": [
+    {
+      "label": "实验记录占半",
+      "label_en": "Lab log weighting",
+      "meaning": "第十一届网评满分 100 分，其中实验记录占 50 分。可以每次做完就把原始文件、当天观察和图表编号对上，写论文时才能追溯。",
+      "meaning_en": "In the 11th edition, lab records accounted for 50 of 100 online review points. Link each session’s raw files, observations and figures while they are fresh.",
+      "field": "excerpts.0",
+      "quote": "实验记录 50 分"
+    },
+    {
+      "label": "可检验的问题",
+      "label_en": "Testable question",
+      "meaning": "读文献时记一个尚未解释的现象，把它改写成能用数据回答的问题。与导师核对现有条件能支持哪一种观察。",
+      "meaning_en": "Turn an unexplained observation in the literature into a question that data could answer. Check which observations are feasible with your supervisor.",
+      "field": "learning_path.0.stage",
+      "quote": "文献综述与研究问题"
+    },
+    {
+      "label": "对照条件",
+      "label_en": "Comparison conditions",
+      "meaning": "在研究计划里写清要比较什么、哪些条件应保持一致。收集数据前用一张空表试填，就能发现有些比较还缺记录项。",
+      "meaning_en": "Write down the comparison and which conditions should stay constant. Test a blank record sheet before collecting data to spot missing fields.",
+      "field": "learning_path.1.stage",
+      "quote": "实验设计与对照"
+    },
+    {
+      "label": "导师与场地",
+      "label_en": "Mentor and facilities",
+      "meaning": "选题时和导师一起核对场地、设备可用时段和指导安排。学期中无法持续观察的题目，要在立项前调小范围。",
+      "meaning_en": "Check access to facilities, equipment and supervision before committing. Narrow the scope if you cannot sustain observations through the semester.",
+      "field": "fit_reason",
+      "quote": "导师和实验条件的研究团队"
+    }
+  ],
+  "excerpts": [
+    {
+      "kind": "official",
+      "title": "全国大学生生命科学竞赛委员会 · 第十一届科学探究类通知（评分标准，第 3 页）",
+      "url": "https://www.bipt.edu.cn/pub/xincaihua/docs/2025-12/2acc5748e411437ba31866259ab85268.pdf",
+      "text": "实验记录 50 分"
+    }
+  ]
+}

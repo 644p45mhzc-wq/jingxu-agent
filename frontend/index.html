@@ -5,28 +5,85 @@
   <script defer src="/static/english-catalog.js?v=20261201-en-v3"></script>
   <script defer src="/static/contest-translations.js?v=20261201-en-v3"></script>
   <script defer src="/static/english-extra.js?v=20261201-en-v3"></script>
-  <script defer src="/static/language.js?v=20261201-directory"></script><title>竞序 · 竞赛备赛工作台</title>
+  <script defer src="/static/language.js?v=20261203-main-nav"></script><title>竞序 · 竞赛备赛工作台</title>
   <meta name="description" content="查看竞赛资料，制定专属备赛计划。">
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/style.css?v=20261126-deadline-1">
+  <link rel="stylesheet" href="/static/style.css?v=20261203-site-directory">
   <link rel="stylesheet" href="/static/calendar.css?v=20261030-ux-1">
   <script src="/static/profile-store.js" defer></script>
   <script src="/static/workspace-data.js?v=20261030-ux-1" defer></script>
   <script src="/static/plan-calendar.js?v=20261201-en-v3" defer></script>
   <script src="/static/growth-memory.js?v=20261201-en-v3" defer></script>
   <script src="/static/week-focus.js?v=20261030-ux-1" defer></script>
-  <script src="/static/contest-library.js?v=20261201-en-v3" defer></script>
-  <script src="/static/app-navigation.js?v=20261201-directory" defer></script>
-  <script src="/static/app.js?v=20261201-en-v3" defer></script>
-<link rel="stylesheet" href="/static/site-layout.css?v=20261201-en-v3">
+  <script src="/static/contest-library.js?v=20261203-layout" defer></script>
+  <script src="/static/contest-portrait.js?v=20261203-layout" defer></script>
+  <script src="/static/app-navigation.js?v=20261203-site-directory" defer></script>
+  <script src="/static/app.js?v=20261203-kb" defer></script>
+<link rel="stylesheet" href="/static/site-layout.css?v=20261203-site-directory">
+  <link rel="stylesheet" href="/static/contest-portrait.css?v=20261203-kb">
 </head>
 <body class="detail-page">
 <aside class="sidebar" id="app-sidebar"><button type="button" id="language-switch" lang="en" aria-label="Switch to English">English</button></aside>
 <main id="workspace">
-  <section class="contest-card page-banner"><h1 id="contest-title">正在载入竞赛…</h1><details class="contest-info"><summary>竞赛信息</summary><div class="contest-top"><span class="tag" id="contest-short">竞赛备赛空间</span><a id="contest-source" target="_blank" rel="noopener noreferrer">官方入口 ↗</a></div><span id="side-contest" hidden></span><span id="side-tags" hidden></span><div class="contest-foot" id="contest-tags"></div><div id="contest-library-actions"></div><p id="library-status" role="status" aria-live="polite"></p><a class="quiet" href="/#my-contests">查看收藏 ↗</a></details></section>
-  <nav class="workspace-tabs" aria-label="比赛内导航"><a href="#plan" data-workspace-tab="plan">计划</a><a href="#plan-calendar" data-workspace-tab="calendar">日历</a><a href="#submission-panel" data-workspace-tab="review">验收与调整</a><a href="#resources" data-workspace-tab="resources">资料</a><a href="#growth-memory" class="daily-shortcut" data-workspace-tab="daily">记录今日进度 ↗</a><button type="button" class="secondary" id="coach-toggle" aria-expanded="false" aria-controls="coach-panel">AI 教练</button></nav>
-  <div class="workspace-grid">
-    <div class="main-column">
+  <section class="contest-card page-banner" id="contest-info">
+    <div class="contest-top">
+      <a class="directory-back" href="/#all-contests"><span aria-hidden="true">←</span> <span>全部赛事</span></a>
+      <span class="tag" id="contest-short"></span>
+      <a id="contest-source" target="_blank" rel="noopener noreferrer">官方入口 ↗</a>
+    </div>
+    <h1 id="contest-title">正在载入竞赛…</h1>
+    <p id="information-intro"></p>
+    <div class="contest-toolbar">
+      <div class="contest-foot" id="contest-tags"></div>
+      <div id="contest-library-actions"></div>
+    </div>
+    <span id="side-contest" hidden></span><span id="side-tags" hidden></span>
+    <p id="library-status" role="status" aria-live="polite"></p>
+  </section>
+  <section class="panel" id="competition-information" hidden>
+    <a href="#plan" id="enter-preparation" hidden>进入备赛 →</a>
+        <section class="panel contest-portrait" id="contest-portrait" data-no-translate hidden aria-labelledby="portrait-title">
+          <header class="portrait-heading">
+            <h2 id="portrait-title">赛事画像</h2>
+            <p id="portrait-summary"></p>
+          </header>
+          <div class="portrait-layout">
+            <div class="portrait-atlas">
+              <div class="portrait-cloud" role="group" id="portrait-cloud" aria-labelledby="portrait-hint"></div>
+              <p id="portrait-hint">点选关键词，查看解读与出处</p>
+            </div>
+            <div class="portrait-reading" id="portrait-reading" aria-live="polite" aria-atomic="true">
+              <h3 id="portrait-word"></h3>
+              <p id="portrait-meaning"></p>
+              <div class="portrait-evidence">
+                <p class="portrait-source-kind" id="portrait-source-kind"></p>
+                <blockquote id="portrait-quote" lang="zh-CN"></blockquote>
+                <div class="portrait-citation">
+                  <cite id="portrait-source-title" lang="zh-CN"></cite>
+                  <a id="portrait-source-link" target="_blank" rel="noopener noreferrer" hidden></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+    <div class="info-references">
+      <section aria-labelledby="info-links-title">
+        <div class="reference-heading"><h2 id="info-links-title">赛事资料</h2><a href="#materials">查看全部备赛资料 →</a></div>
+        <div class="info-links" id="info-links"></div>
+        <a class="knowledge-contest-link" id="knowledge-contest-link" href="/knowledge"><span>赛事知识库</span><strong>看同学分享的资料与踩坑经验 →</strong></a>
+      </section>
+      <section aria-labelledby="info-schedule-title">
+        <h2 id="info-schedule-title">赛程与报名参考</h2>
+        <ul class="info-schedule" id="info-schedule"></ul>
+        <p class="quiet" id="info-schedule-note"></p>
+        <p class="quiet" id="information-scope"></p>
+      </section>
+    </div>
+  </section>
+  <a href="#contest-info" id="back-to-information" hidden>← 赛事信息</a>
+  <nav id="preparation-tabs" class="workspace-tabs" aria-label="比赛内导航" hidden><a href="#contest-info">竞赛信息</a><a href="#plan" data-workspace-tab="plan">计划</a><a href="#plan-calendar" data-workspace-tab="calendar">日历</a><a href="#submission-panel" data-workspace-tab="review">验收与调整</a><a href="#resources" data-workspace-tab="resources">资料</a><a href="#growth-memory" class="daily-shortcut" data-workspace-tab="daily">记录今日进度 ↗</a><button type="button" class="secondary" id="coach-toggle" aria-expanded="false" aria-controls="coach-panel">AI 教练</button></nav>
+  <div class="workspace-grid" id="detail-panels" hidden>
+    <div class="main-column" id="preparation-panels" hidden>
       
       <section class="scope-note" id="contest-scope"></section>
       <section class="panel" id="plan-calendar" data-contest="current"></section>
@@ -77,7 +134,7 @@
     </div>
     <div class="right-column">
       <section class="panel chat-panel" id="coach-panel" hidden><div class="section-heading"><div><h2>聊聊你的备赛</h2></div><div class="chat-tools"><span class="ai-badge">DeepSeek</span><button type="button" class="text-button" id="coach-close">收起</button><button type="button" class="text-button" id="clear-chat">清空聊天</button></div></div><div id="chat-log" class="chat-log" role="log" aria-live="polite"><div class="bubble assistant">你好，我是你的竞赛备赛助手。<br>聊选题、学习方法或当前卡点。</div></div><div class="suggestions"><button data-prompt="结合我的档案，分析我是否适合当前竞赛，以及最需要补齐的能力。" data-prompt-en="Using my profile, assess whether this competition fits me and which skill gap matters most.">我适合参加吗？</button><button data-prompt="结合当前竞赛的交付物，我应该如何分配学习、实践和展示准备的时间？" data-prompt-en="How should I divide my time between study, practice and presentation for this competition?">如何分配学习时间？</button><button data-prompt="根据我目前的计划和任务进度，建议如何调整接下来的任务，不要修改已完成任务。" data-prompt-en="Suggest changes to upcoming tasks based on my plan and progress, without changing completed tasks.">帮我调整进度</button></div><form id="chat-form"><label class="sr-only" for="message">发送给备赛助手</label><textarea id="message" rows="3" maxlength="4000" placeholder="例如：我还没有参赛经验，应该从哪开始？" required></textarea><div class="chat-footer"><span class="quiet">Enter 发送 · Shift + Enter 换行</span><button class="secondary" id="cancel-chat" type="button" hidden>停止回复</button><button class="primary" id="send" type="submit">发送</button></div></form><p class="quiet chat-note">聊天自动保存。回复会参考档案、对话和计划。</p></section>
-      <section class="panel" id="resources"><div class="section-heading"><div><h2>备赛资料架</h2></div><span class="quiet">官方资料 · 国内平台</span></div><form id="resource-search-form" class="resource-search"><label for="resource-query">实时搜索资料</label><input id="resource-query" minlength="2" maxlength="150" placeholder="例如：文献综述、Python 数据分析" required><select id="resource-kind" aria-label="搜索类型"><option value="all">全部资料</option><option value="course">课程</option><option value="tutorial">教程</option><option value="paper">论文</option></select><button id="resource-search-button" class="secondary" type="submit">搜索</button></form><p id="resource-search-status" class="quiet" role="status"></p><div id="resource-search-results" class="resource-grid"></div><p class="quiet">搜索仅发送关键词，不发送个人档案。结果未逐项核验。</p><details class="resource-fold"><summary>按阶段学习</summary><ol id="learning-path"></ol></details><details class="resource-fold"><summary>展开全部资料</summary><div id="resource-list" class="resource-grid"></div></details><p class="quiet">实时搜索与课程入口供查找，内容和开课信息以来源为准。</p></section>
+      <section class="panel" id="resources"><div class="section-heading"><div><h2>备赛资料架</h2></div><span class="quiet">官方资料 · 国内平台</span></div><form id="resource-search-form" class="resource-search"><label for="resource-query">实时搜索资料</label><input id="resource-query" minlength="2" maxlength="150" placeholder="例如：文献综述、Python 数据分析" required><select id="resource-kind" aria-label="搜索类型"><option value="all">全部资料</option><option value="course">课程</option><option value="tutorial">教程</option><option value="paper">论文</option></select><button id="resource-search-button" class="secondary" type="submit">搜索</button></form><p id="resource-search-status" class="quiet" role="status"></p><div id="resource-search-results" class="resource-grid"></div><p class="quiet">搜索仅发送关键词，不发送个人档案。结果未逐项核验。</p><details class="resource-fold"><summary>按阶段学习</summary><ol id="learning-path"></ol></details><section class="all-resources"><h3>全部资料</h3><div id="resource-list" class="resource-grid"></div></section><p class="quiet">实时搜索与课程入口供查找，内容和开课信息以来源为准。</p></section>
       <section class="panel schedule" id="official-schedule"><h2>本竞赛关键节点</h2><p class="date-legend quiet">历史与公布节点分开标注；训练日期见计划。</p><details class="resource-fold"><summary>展开赛事节点与来源</summary><div id="timeline"></div></details><p class="quiet" id="pending-note"></p><a id="timeline-source" target="_blank" rel="noopener noreferrer">查看赛事入口 ↗</a><p class="quiet"><span id="verified-label">赛事资料核验：2026-10-09 · 人工维护</span></p></section>
     </div>
   </div><footer>竞序 / 从兴趣出发，让准备落地。<span>大学生竞赛备赛 MVP</span></footer>
